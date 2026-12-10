@@ -490,7 +490,6 @@ function pintarMuro(){
 const pista = document.getElementById("muro");
 document.getElementById("muro-izq").onclick = () => pista.scrollBy({left:-pista.clientWidth*.8, behavior:"smooth"});
 document.getElementById("muro-der").onclick = () => pista.scrollBy({left: pista.clientWidth*.8, behavior:"smooth"});
-pista.addEventListener("wheel", e => { if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && e.shiftKey===false && pista.scrollWidth>pista.clientWidth){ const fin = pista.scrollLeft + pista.clientWidth >= pista.scrollWidth - 2, ini = pista.scrollLeft <= 0; if ((e.deltaY>0 && !fin) || (e.deltaY<0 && !ini)) { pista.scrollLeft += e.deltaY; e.preventDefault(); } } }, {passive:false});
 { // arrastrar con el ratón
   let x0 = 0, s0 = 0, movido = false, abajo = false;
   pista.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; abajo = true; movido = false; x0 = e.clientX; s0 = pista.scrollLeft; });
