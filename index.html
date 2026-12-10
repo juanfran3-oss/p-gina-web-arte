@@ -16,14 +16,13 @@
 <link rel="apple-touch-icon" href="/assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap">
 <style>
 /* IDEA: "El muro" + la aparición de la imagen (su práctica: azar controlado, figuras que emergen).
    Los cuadros aparecen en el muro como surgen en su pintura: desde el desenfoque.
    IDEA base: "El muro". Toda la obra colgada a su escala real en una sola pared que se recorre.
    Lo memorable es el muro; todo lo demás es callado.
-   TIPO: Bricolage Grotesque (variable: tamaño óptico, ancho, peso). Condensada y fuerte en títulos,
-   como un trazo; abierta y tranquila en el texto.
+   TIPO: Instrument Sans (variable: ancho y peso). Clara y legible; semicondensada en los títulos.
    COLOR: muro neutro frío, tinta, y rojo tierra JFG como único acento. */
 :root{
   color-scheme:light dark;
@@ -34,10 +33,10 @@
   --linea:  light-dark(#D6D5D0,#2C2B28);
   --tierra: light-dark(#9E2A1E,#D9573F);
 
-  --f: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --f: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
   --fs-xs: .8125rem; --fs-s: .9375rem; --fs-m: 1.0625rem; --fs-l: 1.375rem; --fs-xl: clamp(1.75rem,3.2vw,2.75rem);
   --fs-serie: clamp(3rem,11vw,10rem);
-  --fs-nombre: clamp(3.5rem,12.5vw,12rem);
+  --fs-nombre: clamp(3.25rem,10.5vw,10.5rem);
 
   --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:5rem; --s9:8rem;
   --borde: 1px solid var(--linea);
@@ -50,7 +49,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--muro);color:var(--tinta);font-family:var(--f);font-size:var(--fs-m);line-height:1.55;font-variation-settings:"opsz" 14;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--muro);color:var(--tinta);font-family:var(--f);font-size:var(--fs-m);line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{color:var(--tierra)}
@@ -87,12 +86,12 @@ nav.prin{display:flex;align-items:center;gap:var(--s1)}
 .portada-obra .pie{display:block;margin-top:var(--s2);font-size:var(--fs-xs);color:var(--gris)}
 .portada-obra .pie i{font-style:normal;color:var(--tinta);font-weight:600}
 .portada-obra:hover .pie i{color:var(--tierra)}
-@media (max-width:700px){.portada-cab{grid-template-columns:1fr}.nombre{font-size:19.5vw}}
-.nombre{margin:0;font-size:var(--fs-nombre);line-height:.84;letter-spacing:-.045em;font-weight:720;font-variation-settings:"opsz" 96,"wdth" 75}
+@media (max-width:700px){.portada-cab{grid-template-columns:1fr}.nombre{font-size:16.5vw}}
+.nombre{margin:0;font-size:var(--fs-nombre);line-height:.9;letter-spacing:-.035em;font-weight:600;font-variation-settings:"wdth" 88}
 .nombre span{display:block}
 .nombre span:nth-child(2){padding-left:.3em}
 .nombre span:nth-child(3){padding-left:.12em}
-.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s4);margin-top:var(--s5);font-size:var(--fs-l);font-variation-settings:"opsz" 30;line-height:1.25}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s4);margin-top:var(--s5);font-size:var(--fs-l);line-height:1.25}
 .sub p{margin:0;max-width:32ch}
 .sub a{font-size:var(--fs-s)}
 
@@ -128,13 +127,13 @@ nav.prin{display:flex;align-items:center;gap:var(--s1)}
 .proxima-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:var(--s5) var(--s7);align-items:end;margin-top:var(--s5)}
 @media (max-width:760px){.proxima-cuerpo{grid-template-columns:1fr}}
 .proxima-anio{display:block;color:var(--gris);font-size:var(--fs-s);margin-bottom:var(--s3)}
-.proxima h2{font-size:clamp(2.25rem,6.5vw,5.5rem);line-height:.92;letter-spacing:-.04em;font-weight:700;font-variation-settings:"opsz" 96,"wdth" 75;max-width:14ch}
+.proxima h2{font-size:clamp(2.25rem,6.5vw,5.5rem);line-height:.92;letter-spacing:-.04em;font-weight:700;font-variation-settings:"wdth" 88;max-width:14ch}
 .proxima p{margin:0 0 var(--s3);color:var(--gris);font-size:var(--fs-s)}
 
 /* ===== SECCIONES ===== */
 section{padding-block:var(--s9) 0}
 .cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s4);margin-bottom:var(--s6)}
-h2{margin:0;font-size:var(--fs-xl);line-height:1.05;letter-spacing:-.025em;font-weight:650;font-variation-settings:"opsz" 60,"wdth" 85}
+h2{margin:0;font-size:var(--fs-xl);line-height:1.05;letter-spacing:-.025em;font-weight:650;font-variation-settings:"wdth" 85}
 h3{margin:0 0 var(--s3);font-size:var(--fs-m);font-weight:600}
 .gris{color:var(--gris)}
 
@@ -148,7 +147,7 @@ h3{margin:0 0 var(--s3);font-size:var(--fs-m);font-weight:600}
 .serie{border-top:var(--borde);padding-top:var(--s5);margin-top:var(--s8)}
 .serie:first-child{margin-top:0}
 .serie-cab{display:grid;grid-template-columns:1fr minmax(0,22rem);gap:var(--s5);align-items:end;margin-bottom:var(--s6)}
-.serie-titulo{margin:0;font-size:var(--fs-serie);line-height:.86;letter-spacing:-.045em;font-weight:720;font-variation-settings:"opsz" 96,"wdth" 75}
+.serie-titulo{margin:0;font-size:var(--fs-serie);line-height:.92;letter-spacing:-.035em;font-weight:600;font-variation-settings:"wdth" 88}
 .serie-dato{font-size:var(--fs-s);color:var(--gris);margin:0}
 .serie-dato b{display:block;color:var(--tinta);font-weight:600;margin-bottom:var(--s1)}
 @media (max-width:760px){.serie-cab{grid-template-columns:1fr}}
@@ -179,7 +178,7 @@ h3{margin:0 0 var(--s3);font-size:var(--fs-m);font-weight:600}
 /* sobre + CV */
 .sobre{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s8)}
 @media (max-width:860px){.sobre{grid-template-columns:1fr;gap:var(--s6)}}
-.declaracion{margin:0;font-size:var(--fs-xl);line-height:1.15;letter-spacing:-.02em;font-variation-settings:"opsz" 60;font-weight:420;max-width:24ch}
+.declaracion{margin:0;font-size:var(--fs-xl);line-height:1.15;letter-spacing:-.02em;font-weight:420;max-width:24ch}
 .pendiente{color:var(--gris);font-style:italic}
 .sobre p{max-width:62ch}
 .cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:var(--s6);margin-top:var(--s8)}
@@ -189,7 +188,7 @@ h3{margin:0 0 var(--s3);font-size:var(--fs-m);font-weight:600}
 
 /* contacto */
 .contacto{padding-bottom:var(--s8)}
-.contacto-grande{display:block;width:fit-content;font-size:clamp(1.75rem,5.5vw,4.5rem);line-height:1;letter-spacing:-.035em;font-weight:650;font-variation-settings:"opsz" 96,"wdth" 80;text-decoration:none;word-break:break-word}
+.contacto-grande{display:block;width:fit-content;font-size:clamp(1.75rem,5.5vw,4.5rem);line-height:1;letter-spacing:-.035em;font-weight:650;font-variation-settings:"wdth" 80;text-decoration:none;word-break:break-word}
 .contacto-grande:hover{color:var(--tierra)}
 .contacto-datos{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s7);margin-top:var(--s6);font-size:var(--fs-s)}
 .contacto-datos div span{display:block;color:var(--gris);font-size:var(--fs-xs)}
