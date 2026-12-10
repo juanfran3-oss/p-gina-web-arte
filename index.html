@@ -111,6 +111,17 @@ nav.prin{display:flex;align-items:center;gap:var(--s1)}
   @keyframes colgar{from{opacity:0;filter:blur(10px) saturate(.2)}}
 }
 
+
+/* próxima serie */
+.proxima{padding-block:var(--s8) 0}
+.cordillera{display:block;width:100%;height:clamp(70px,12vw,150px);color:var(--tierra);overflow:visible}
+.cordillera path{fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.proxima-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:var(--s5) var(--s7);align-items:end;margin-top:var(--s5)}
+@media (max-width:760px){.proxima-cuerpo{grid-template-columns:1fr}}
+.proxima-anio{display:block;color:var(--gris);font-size:var(--fs-s);margin-bottom:var(--s3)}
+.proxima h2{font-size:clamp(2.25rem,6.5vw,5.5rem);line-height:.92;letter-spacing:-.04em;font-weight:700;font-variation-settings:"opsz" 96,"wdth" 75;max-width:14ch}
+.proxima p{margin:0 0 var(--s3);color:var(--gris);font-size:var(--fs-s)}
+
 /* ===== SECCIONES ===== */
 section{padding-block:var(--s9) 0}
 .cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s4);margin-bottom:var(--s6)}
@@ -263,6 +274,24 @@ dialog::backdrop{background:var(--muro)}
       </div>
     </div>
   </div>
+
+
+  <!-- PRÓXIMA SERIE: cambia el año aquí (dos idiomas) -->
+  <section class="proxima" id="proxima" aria-labelledby="h-proxima">
+    <div class="wrap">
+      <svg class="cordillera" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120 L38 94 L81 132 L102 96 L154 63 L195 92 L216 111 L247 70 L270 80 L314 43 L347 10 L400 10 L421 17 L446 10 L504 25 L559 10 L613 39 L656 10 L688 10 L741 10 L777 18 L804 42 L829 70 L866 96 L895 64 L950 104 L1008 95 L1049 74 L1102 49 L1156 23 L1200 130"/></svg>
+      <div class="proxima-cuerpo">
+        <div>
+          <span class="proxima-anio"><span lang="es">Nueva serie, 2027</span><span lang="en">New series, 2027</span></span>
+          <h2 id="h-proxima"><span lang="es">Montañas, paisajes y emociones del Ecuador</span><span lang="en">Mountains, landscapes and emotions of Ecuador</span></h2>
+        </div>
+        <div>
+          <p><span lang="es">Una serie nueva toma forma en el taller. Se presentará en 2027.</span><span lang="en">A new series is taking shape in the studio. It will be presented in 2027.</span></p>
+          <a href="mailto:ventas@juanfranciscogonzalez.com?subject=Nueva%20serie%202027"><span lang="es">Quiero saber cuándo se presenta</span><span lang="en">Tell me when it is presented</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="obra" aria-labelledby="h-obra">
     <div class="wrap">
@@ -419,7 +448,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const fmt = n => (Math.round(n*10)/10).toLocaleString(L()==="en"?"en-US":"es-EC");
 const tec = w => L()==="en" ? (w.tecnicaEn || w.tecnica) : w.tecnica;
 const dims = w => (w.alto && w.ancho) ? `${fmt(w.alto)} × ${fmt(w.ancho)} cm` : T[L()].sinMedidas;
-const H = w => w.alto || 100, W = w.ancho || 100;
+const H = w => w.alto || 100;
+const W = w => w.ancho || 100;
 const serieDe = w => SERIES.find(s => s.id === w.serie);
 let vista = "series", abierta = -1, modo = "obra";
 
