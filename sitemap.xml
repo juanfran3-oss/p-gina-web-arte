@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mapa del sitio para Google. Al añadir obras nuevas, añade su foto aquí (una línea image:image por obra). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://juanfranciscogonzalez.com/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/assets/og-portada.jpg</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/bailando-en-septiembre.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/isabela.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/bataclan.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/lima.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/el-malo.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/la-tienda.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/sinovial.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/el-desierto.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/portada-del-proximo-disco-de-los-arctic.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/el-puente.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/carnevale.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/timbre-agudo-y-constante.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/drone.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/humus.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/ederfilia.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/singularidad.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/la-foto-del-sur.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/el-tren-de-los-desconocidos.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/el-lector-de-barras.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/las-almas.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/miaja.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/espigas-negras-en-fondo-blanco.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/espigas-rojas-en-fondo-verde.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/espigas-amarillas-en-fondo-oscuro.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/espigas-amarillas-en-fondo-verde.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/espigas-blancas-en-fondo-azul-oscuro.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/espigas-negras-en-fondo-celeste.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/noche-en-el-paramo.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/detras-de-los-cristales.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/caballo.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/mujer-que-camina.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/trova.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/ordenanza.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/abstracto-amarillo.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/feral.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/bailarinas.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/espejo.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/retrato.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/montpellier.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/pescados-raros.webp</image:loc></image:image>
+  </url>
+</urlset>

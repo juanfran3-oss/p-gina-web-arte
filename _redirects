@@ -1,0 +1,14 @@
+# Páginas de la web antigua (Adobe Muse) → secciones de la web nueva.
+# Conserva las visitas y el posicionamiento de los enlaces viejos cuando se cambie el dominio.
+/biografia.html            /#sobre     301
+/biografia                 /#sobre     301
+/galeriagalery.html        /#obra      301
+/galeriagalery             /#obra      301
+/obra-representativa.html  /#obra      301
+/obra-representativa       /#obra      301
+/espigas.html              /#obra      301
+/espigas                   /#obra      301
+/los-implicados.html       /#obra      301
+/los-implicados            /#obra      301
+/contactocontact.html      /#contacto  301
+/contactocontact           /#contacto  301
