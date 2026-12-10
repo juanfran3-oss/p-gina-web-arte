@@ -3,12 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Juan Francisco González · Pintor ecuatoriano</title>
-<meta name="description" content="Juan Francisco González, pintor ecuatoriano. Obra, series Espigas y Los Implicados, exposiciones y contacto para adquisiciones y encargos.">
-<meta property="og:title" content="Juan Francisco González · Pintor">
-<meta property="og:description" content="Pintura contemporánea desde Quito, Ecuador.">
-<meta property="og:image" content="/assets/portada-01.webp">
+<title>Juan Francisco González · Pintor ecuatoriano, arte contemporáneo en Quito</title>
+<meta name="description" content="Juan Francisco González, pintor ecuatoriano en Quito. Pintura contemporánea entre la abstracción y la figura: series Los Implicados y Espigas, cuadros originales a la venta y obra por encargo.">
+<!-- DOMINIO: la web definitiva vive en juanfranciscogonzalez.com. Las URL absolutas de abajo, el JSON-LD,
+     robots.txt y sitemap.xml ya apuntan allí, para que al cambiar el dominio no haya que tocar nada. -->
+<link rel="canonical" href="https://juanfranciscogonzalez.com/">
+<meta name="author" content="Juan Francisco González">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:site_name" content="Juan Francisco González">
+<meta property="og:title" content="Juan Francisco González · Pintor ecuatoriano">
+<meta property="og:description" content="Pintura contemporánea desde Quito, Ecuador: figuras que aparecen entre el gesto y el color.">
+<meta property="og:url" content="https://juanfranciscogonzalez.com/">
+<meta property="og:image" content="https://juanfranciscogonzalez.com/assets/og-portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Detalle de una pintura de la serie Espigas de Juan Francisco González">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_EC">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://juanfranciscogonzalez.com/#artista",
+      "name": "Juan Francisco González",
+      "url": "https://juanfranciscogonzalez.com/",
+      "image": "https://juanfranciscogonzalez.com/obras/isabela.webp",
+      "jobTitle": "Pintor",
+      "description": "Artista plástico ecuatoriano. Su pintura explora el territorio entre abstracción y reconocimiento, a partir de un proceso de azar controlado.",
+      "nationality": { "@type": "Country", "name": "Ecuador" },
+      "homeLocation": { "@type": "Place", "address": { "@type": "PostalAddress", "addressLocality": "Quito", "addressCountry": "EC" } },
+      "alumniOf": { "@type": "CollegeOrUniversity", "name": "Universidad San Francisco de Quito" },
+      "knowsAbout": ["Pintura contemporánea", "Arte abstracto", "Arte ecuatoriano", "Painting", "Contemporary art"],
+      "email": "mailto:ventas@juanfranciscogonzalez.com",
+      "telephone": "+593998105114",
+      "sameAs": [
+        "https://instagram.com/juan.francisco.gonzalez/",
+        "https://www.facebook.com/JuanFranciscoGonzalezarte2045"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://juanfranciscogonzalez.com/#web",
+      "url": "https://juanfranciscogonzalez.com/",
+      "name": "Juan Francisco González",
+      "inLanguage": ["es", "en"],
+      "publisher": { "@id": "https://juanfranciscogonzalez.com/#artista" }
+    }
+  ]
+}
+</script>
 <meta name="theme-color" content="#F3F3F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/favicon.ico" sizes="any">
@@ -512,7 +559,7 @@ function pintarObra(){
         <div class="serie-cab"><h3 class="serie-titulo" id="st-${s.id}">${esc(s[L()])}</h3>
           <p class="serie-dato"><b>${rango}, ${t.obras(lista.length)}</b>${esc(L()==="en"?s.noteEn:s.noteEs)}</p></div>
         <div class="rejilla">${lista.map(({w,i}) =>
-          `<button class="obra" type="button" data-i="${i}" style="--ar:${(w.fw/w.fh).toFixed(4)}"><img src="${esc(w.img)}" alt="${esc(w.titulo)}" width="${w.fw}" height="${w.fh}" loading="lazy" decoding="async"><span class="pie"><i>${esc(w.titulo)}</i>, ${esc(w.anio)}<br>${esc(tec(w))}, ${dims(w)}</span></button>`).join("")}</div>
+          `<button class="obra" type="button" data-i="${i}" style="--ar:${(w.fw/w.fh).toFixed(4)}"><img src="${esc(w.img)}" alt="${esc(w.titulo)}, ${esc(w.anio)}. ${esc(tec(w))}. Juan Francisco González" width="${w.fw}" height="${w.fh}" loading="lazy" decoding="async"><span class="pie"><i>${esc(w.titulo)}</i>, ${esc(w.anio)}<br>${esc(tec(w))}, ${dims(w)}</span></button>`).join("")}</div>
       </article>`;
     }).join("");
   } else {
@@ -595,6 +642,29 @@ document.querySelector(".idioma").addEventListener("click", e => { const b = e.t
 try { if (localStorage.getItem("jfg-lang") === "en") root.lang = "en"; } catch(_){}
 pintarTodo();
 { const m = location.hash.match(/^#obra\/(.+)$/); if (m) abrir(WORKS.findIndex(w => slugDe(w) === decodeURIComponent(m[1]))); }
+
+/* --- SEO: ficha de cada obra para Google (schema.org VisualArtwork), generada desde WORKS ---
+   Se actualiza sola al añadir obras; no hay que tocar nada aquí. */
+{
+  const BASE = "https://juanfranciscogonzalez.com/";
+  const obras = WORKS.map(w => {
+    const o = { "@type":"VisualArtwork", name:w.titulo, url:BASE + "#obra/" + encodeURIComponent(slugDe(w)), image:BASE + w.img, dateCreated:w.anio,
+      artform:"Pintura", artMedium:w.tecnica, creator:{ "@id":BASE + "#artista" } };
+    if (w.alto && w.ancho) {
+      o.height = { "@type":"Distance", name:w.alto + " cm" };
+      o.width  = { "@type":"Distance", name:w.ancho + " cm" };
+    }
+    const s = SERIES.find(x => x.id === w.serie);
+    if (s) o.isPartOf = { "@type":"CreativeWorkSeries", name:s.es };
+    return o;
+  });
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({ "@context":"https://schema.org", "@type":"ItemList",
+    name:"Obra de Juan Francisco González", numberOfItems:obras.length,
+    itemListElement:obras.map((item,i) => ({ "@type":"ListItem", position:i+1, item })) });
+  document.head.appendChild(ld);
+}
 }
 </script>
 </body>
