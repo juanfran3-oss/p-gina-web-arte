@@ -87,7 +87,7 @@ nav.prin{display:flex;align-items:center;gap:var(--s1)}
 .portada-obra .pie{display:block;margin-top:var(--s2);font-size:var(--fs-xs);color:var(--gris)}
 .portada-obra .pie i{font-style:normal;color:var(--tinta);font-weight:600}
 .portada-obra:hover .pie i{color:var(--tierra)}
-@media (max-width:700px){.portada-cab{grid-template-columns:1fr}.portada-obra{max-width:22rem}}
+@media (max-width:700px){.portada-cab{grid-template-columns:1fr}.nombre{font-size:19.5vw}}
 .nombre{margin:0;font-size:var(--fs-nombre);line-height:.84;letter-spacing:-.045em;font-weight:720;font-variation-settings:"opsz" 96,"wdth" 75}
 .nombre span{display:block}
 .nombre span:nth-child(2){padding-left:.3em}
@@ -215,14 +215,14 @@ dialog::backdrop{background:var(--muro)}
 .tabs button[aria-selected="true"]{background:var(--tinta);color:var(--muro)}
 .tabs button:focus-visible{outline:var(--foco)}
 .nota{font-size:var(--fs-xs);color:var(--gris);margin:0}
-.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding-inline:var(--s5);background:var(--tierra);color:#fff;border-radius:999px;text-decoration:none;font-weight:600;width:fit-content;transition:transform var(--rapido) var(--ease)}
-.boton:hover{color:#fff}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding-inline:var(--s5);background:var(--tierra);color:light-dark(#fff,#1A0906);border-radius:999px;text-decoration:none;font-weight:600;width:fit-content;transition:transform var(--rapido) var(--ease)}
+.boton:hover{color:light-dark(#fff,#1A0906)}
 .boton:active{transform:scale(.97)}
 .ficha-nav{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);font-size:var(--fs-xs);color:var(--gris)}
 .redondo{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:var(--borde);border-radius:50%;color:var(--tinta);background:var(--muro);font-size:1.1rem}
 .redondo:hover{border-color:var(--tinta)}
 .redondo:focus-visible{outline:var(--foco)}
-.cerrar{position:absolute;top:var(--s4);right:var(--s4);z-index:2}
+.cerrar{position:fixed;top:max(var(--s4),env(safe-area-inset-top));right:var(--s4);z-index:2}
 @media (max-width:860px){
   .ficha{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto;min-height:100%}
   dialog{overflow:auto}
