@@ -8,3 +8,8 @@ Cada versión queda guardada en GitHub como una rama `versiones/vN` (por ejemplo
 | v2 | 2026-12-10 | Rediseño "el muro": todas las obras a escala en la portada, Isabela en portada, series o índice, ficha a pantalla completa, declaración de artista, anuncio de la serie 2027. Tipografía Bricolage Grotesque. |
 | v3 | 2026-12-10 | Tipografía más legible (Instrument Sans), «Obra anterior» pasa a «Primeras apariciones», exposición *Solidaridad* 2026, nuevo WhatsApp. |
 | v4 | 2026-12-10 | Series en filas que se leen de izquierda a derecha, marcas de serie en el muro, la obra más grande en la ficha, enlace directo para compartir cada obra (#obra/nombre), pie con contactos y medidas de las fotos para que nada salte al cargar. |
+| v5 | 2026-12-10 | El muro ya no captura la rueda del ratón (se recorre arrastrando, con flechas o con el trackpad). Además, cada versión se puede ver en su propia dirección: /v1/, /v2/, /v3/, /v4/ y /v5/. |
+
+## Ver cada versión
+
+https://p-gina-web-arte.juanfran3.workers.dev/v1/ … /v5/ (la portada principal siempre muestra la última).

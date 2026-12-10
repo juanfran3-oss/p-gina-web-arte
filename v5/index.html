@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>[v5] Juan Francisco González · Pintor ecuatoriano</title>
+<meta name="description" content="Juan Francisco González, pintor ecuatoriano. Obra, series Espigas y Los Implicados, exposiciones y contacto para adquisiciones y encargos.">
+<meta property="og:title" content="Juan Francisco González · Pintor">
+<meta property="og:description" content="Pintura contemporánea desde Quito, Ecuador.">
+<meta property="og:image" content="/assets/portada-01.webp">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F3F3F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,75..100,400..700&display=swap">
+<style>
+/* IDEA: "El muro" + la aparición de la imagen (su práctica: azar controlado, figuras que emergen).
+   Los cuadros aparecen en el muro como surgen en su pintura: desde el desenfoque.
+   IDEA base: "El muro". Toda la obra colgada a su escala real en una sola pared que se recorre.
+   Lo memorable es el muro; todo lo demás es callado.
+   TIPO: Instrument Sans (variable: ancho y peso). Clara y legible; semicondensada en los títulos.
+   COLOR: muro neutro frío, tinta, y rojo tierra JFG como único acento. */
+:root{
+  color-scheme:light dark;
+  --muro:   light-dark(#F3F3F0,#121211);
+  --muro-2: light-dark(#E9E9E5,#1A1A18);
+  --tinta:  light-dark(#1B1A19,#ECEBE7);
+  --gris:   light-dark(#5E5D59,#A3A29C);
+  --linea:  light-dark(#D6D5D0,#2C2B28);
+  --tierra: light-dark(#9E2A1E,#D9573F);
+
+  --f: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --fs-xs: .8125rem; --fs-s: .9375rem; --fs-m: 1.0625rem; --fs-l: 1.375rem; --fs-xl: clamp(1.75rem,3.2vw,2.75rem);
+  --fs-serie: clamp(3rem,11vw,10rem);
+  --fs-nombre: clamp(3.25rem,10.5vw,10.5rem);
+
+  --s1:.25rem; --s2:.5rem; --s3:.75rem; --s4:1rem; --s5:1.5rem; --s6:2rem; --s7:3rem; --s8:5rem; --s9:8rem;
+  --borde: 1px solid var(--linea);
+  --foco: 2px solid var(--tierra);
+  --ease: cubic-bezier(.23,1,.32,1);
+  --rapido: 160ms; --medio: 260ms; --lento: 900ms;
+  --margen: clamp(1rem,4vw,3rem);
+  --muro-alto: clamp(260px,52vh,560px); /* altura que representa 200 cm en el muro */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+[id]{scroll-margin-top:84px}
+@media (max-width:760px){[id]{scroll-margin-top:120px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--muro);color:var(--tinta);font-family:var(--f);font-size:var(--fs-m);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--tierra)}
+:focus-visible{outline:var(--foco);outline-offset:3px}
+button{font:inherit;color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html[lang="es"] [lang="en"], html[lang="en"] [lang="es"]{display:none}
+.wrap{padding-inline:var(--margen)}
+
+/* ===== CABECERA ===== */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--muro) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:var(--s5);min-height:64px}
+.marca{display:flex;align-items:center;gap:var(--s3);text-decoration:none;font-weight:600;font-size:var(--fs-s);letter-spacing:-.01em}
+.marca img{width:38px;height:auto}
+.marca .osc{display:none}
+@media (prefers-color-scheme:dark){.marca .clr{display:none}.marca .osc{display:block}}
+nav.prin{display:flex;align-items:center;gap:var(--s1)}
+.nl{display:inline-flex;align-items:center;min-height:44px;padding-inline:var(--s3);text-decoration:none;font-size:var(--fs-s)}
+.nl[aria-current="true"]{color:var(--tierra)}
+.idioma{display:flex;align-items:center;margin-left:var(--s3);font-size:var(--fs-s);color:var(--gris)}
+.idioma button{all:unset;cursor:pointer;min-width:36px;min-height:44px;display:grid;place-items:center}
+.idioma button[aria-pressed="true"]{color:var(--tinta);font-weight:600}
+.idioma button:focus-visible{outline:var(--foco)}
+@media (max-width:760px){nav.prin .nl{display:none}}
+.menu-movil{display:none}
+@media (max-width:760px){.menu-movil{display:flex;gap:var(--s1);overflow-x:auto;padding-bottom:var(--s2);scrollbar-width:none}.menu-movil .nl{padding-inline:var(--s2) var(--s3);white-space:nowrap}}
+
+/* ===== PORTADA: nombre + muro ===== */
+.portada{padding-top:clamp(1.5rem,5vh,4rem)}
+.portada-cab{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,30%);gap:var(--s5) var(--s6);align-items:start}
+.portada-obra{all:unset;cursor:pointer;display:block}
+.portada-obra img{width:100%;height:auto;box-shadow:0 24px 50px -24px rgba(0,0,0,.45)}
+.portada-obra:focus-visible{outline:var(--foco);outline-offset:6px}
+.portada-obra .pie{display:block;margin-top:var(--s2);font-size:var(--fs-xs);color:var(--gris)}
+.portada-obra .pie i{font-style:normal;color:var(--tinta);font-weight:600}
+.portada-obra:hover .pie i{color:var(--tierra)}
+@media (max-width:700px){.portada-cab{grid-template-columns:1fr}.nombre{font-size:16.5vw}}
+.nombre{margin:0;font-size:var(--fs-nombre);line-height:.9;letter-spacing:-.035em;font-weight:600;font-variation-settings:"wdth" 88}
+.nombre span{display:block}
+.nombre span:nth-child(2){padding-left:.3em}
+.nombre span:nth-child(3){padding-left:.12em}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--s4);margin-top:var(--s5);font-size:var(--fs-l);line-height:1.25}
+.sub p{margin:0;max-width:32ch}
+.sub a{font-size:var(--fs-s)}
+
+.muro{position:relative;margin-top:var(--s7);border-bottom:var(--borde)}
+.muro-pista{display:flex;align-items:center;gap:clamp(2rem,5vw,4.5rem);overflow-x:auto;overscroll-behavior-x:contain;padding:var(--s6) var(--margen) var(--s7);height:calc(var(--muro-alto) + 7rem);scrollbar-width:thin;scrollbar-color:var(--linea) transparent;cursor:grab}
+.muro-pista.arrastrando{cursor:grabbing;user-select:none}
+.muro-pista::-webkit-scrollbar{height:6px}.muro-pista::-webkit-scrollbar-thumb{background:var(--linea);border-radius:3px}
+.cuadro{all:unset;flex:none;position:relative;cursor:pointer;height:calc(var(--h) / 200 * var(--muro-alto))}
+.cuadro img{width:auto;height:100%;max-width:none;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 30px -18px rgba(0,0,0,.35);transition:transform var(--medio) var(--ease)}
+.cuadro:hover img{transform:translateY(-4px)}
+.cuadro:focus-visible{outline:var(--foco);outline-offset:6px}
+.cuadro .rotulo{position:absolute;left:0;top:calc(100% + var(--s3));width:max-content;max-width:26ch;font-size:var(--fs-xs);line-height:1.35;color:var(--gris);opacity:0;transition:opacity var(--rapido) var(--ease)}
+.cuadro:hover .rotulo,.cuadro:focus-visible .rotulo{opacity:1}
+.rotulo i{color:var(--tinta);font-style:normal;font-weight:600}
+.marca-serie{flex:none;align-self:flex-start;margin-top:var(--s2);padding-left:var(--s3);border-left:2px solid var(--tierra);font-size:var(--fs-s);font-weight:600;text-decoration:none;max-width:9rem;line-height:1.2;margin-right:calc(var(--s5) * -1)}
+.marca-serie:hover{color:var(--tierra)}
+.persona{flex:none;height:calc(170 / 200 * var(--muro-alto));align-self:center;display:flex;align-items:flex-end;gap:var(--s2);color:var(--gris)}
+.persona svg{height:100%;width:auto;fill:none;stroke:currentColor;stroke-width:1.2;opacity:.6}
+.persona small{writing-mode:vertical-rl;transform:rotate(180deg);font-size:var(--fs-xs)}
+.muro-pie{display:flex;justify-content:space-between;gap:var(--s4);padding:0 var(--margen) var(--s4);font-size:var(--fs-xs);color:var(--gris)}
+.muro-pie button{all:unset;cursor:pointer;min-width:44px;min-height:44px;display:grid;place-items:center;border:var(--borde);border-radius:50%;color:var(--tinta)}
+.muro-pie button:hover{border-color:var(--tinta)}
+.muro-pie button:focus-visible{outline:var(--foco)}
+.muro-flechas{display:flex;gap:var(--s2)}
+@media (prefers-reduced-motion:no-preference){
+  .muro-pista .cuadro,.muro-pista .persona,.muro-pista .marca-serie{animation:colgar var(--lento) var(--ease) both;animation-delay:calc(var(--i) * 45ms + 150ms)}
+  @keyframes colgar{from{opacity:0;filter:blur(10px) saturate(.2)}}
+}
+
+
+/* próxima serie */
+.proxima{padding-block:var(--s8) 0}
+.cordillera{display:block;width:100%;height:clamp(70px,12vw,150px);color:var(--tierra);overflow:visible}
+.cordillera path{fill:currentColor}
+.proxima-cuerpo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:var(--s5) var(--s7);align-items:end;margin-top:var(--s5)}
+@media (max-width:760px){.proxima-cuerpo{grid-template-columns:1fr}}
+.proxima-anio{display:block;color:var(--gris);font-size:var(--fs-s);margin-bottom:var(--s3)}
+.proxima h2{font-size:clamp(2.25rem,6.5vw,5.5rem);line-height:.92;letter-spacing:-.04em;font-weight:700;font-variation-settings:"wdth" 88;max-width:14ch}
+.proxima p{margin:0 0 var(--s3);color:var(--gris);font-size:var(--fs-s)}
+
+/* ===== SECCIONES ===== */
+section{padding-block:var(--s9) 0}
+.cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s4);margin-bottom:var(--s6)}
+h2{margin:0;font-size:var(--fs-xl);line-height:1.05;letter-spacing:-.025em;font-weight:650;font-variation-settings:"wdth" 85}
+h3{margin:0 0 var(--s3);font-size:var(--fs-m);font-weight:600}
+.gris{color:var(--gris)}
+
+/* vista: series / índice */
+.vista{display:inline-flex;border:var(--borde);border-radius:999px;padding:3px}
+.vista button{all:unset;cursor:pointer;min-height:38px;padding-inline:var(--s4);border-radius:999px;font-size:var(--fs-s);display:grid;place-items:center;transition:background var(--rapido) var(--ease),color var(--rapido) var(--ease)}
+.vista button[aria-pressed="true"]{background:var(--tinta);color:var(--muro)}
+.vista button:focus-visible{outline:var(--foco)}
+
+/* series */
+.serie{border-top:var(--borde);padding-top:var(--s5);margin-top:var(--s8)}
+.serie:first-child{margin-top:0}
+.serie-cab{display:grid;grid-template-columns:1fr minmax(0,22rem);gap:var(--s5);align-items:end;margin-bottom:var(--s6)}
+.serie-titulo{margin:0;font-size:var(--fs-serie);line-height:.92;letter-spacing:-.035em;font-weight:600;font-variation-settings:"wdth" 88}
+.serie-dato{font-size:var(--fs-s);color:var(--gris);margin:0}
+.serie-dato b{display:block;color:var(--tinta);font-weight:600;margin-bottom:var(--s1)}
+@media (max-width:760px){.serie-cab{grid-template-columns:1fr}}
+.rejilla{--fila:clamp(170px,22vw,330px);display:flex;flex-wrap:wrap;gap:var(--s6) var(--s5)}
+.rejilla::after{content:"";flex:10 1 0}
+@media (max-width:600px){.rejilla{--fila:150px;gap:var(--s5) var(--s3)}}
+.obra{all:unset;display:block;cursor:pointer;flex:var(--ar) 1 calc(var(--ar) * var(--fila));min-width:0;max-width:calc(var(--ar) * var(--fila) * 1.6)}
+.obra img{width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;background:var(--muro-2);transition:opacity var(--rapido) var(--ease)}
+.obra:hover img{opacity:.9}
+.obra:focus-visible{outline:var(--foco);outline-offset:4px}
+.obra .pie{display:block;margin-top:var(--s2);font-size:var(--fs-xs);line-height:1.4;color:var(--gris)}
+.obra .pie i{font-style:normal;color:var(--tinta);font-weight:600}
+.obra:hover .pie i{color:var(--tierra)}
+
+/* índice */
+.indice{width:100%;border-collapse:collapse;font-size:var(--fs-s)}
+.indice th{text-align:left;font-weight:400;color:var(--gris);font-size:var(--fs-xs);padding:var(--s2) var(--s3) var(--s2) 0;border-bottom:var(--borde)}
+.indice td{padding:0;border-bottom:var(--borde)}
+.indice tr.fila{cursor:pointer}
+.indice tr.fila:hover td,.indice tr.fila:focus-within td{color:var(--tierra)}
+.indice td button{all:unset;display:block;width:100%;padding:var(--s3) var(--s3) var(--s3) 0;cursor:pointer;font-weight:600}
+.indice td button:focus-visible{outline:var(--foco)}
+.indice td:not(:first-child){padding:var(--s3) var(--s3) var(--s3) 0;color:var(--gris)}
+.indice .num{font-variant-numeric:tabular-nums}
+@media (max-width:760px){.indice .ocultar-movil{display:none}}
+.vistazo{position:fixed;z-index:30;pointer-events:none;width:220px;opacity:0;transform:translate(-50%,-110%) scale(.96);transition:opacity var(--rapido) var(--ease),transform var(--rapido) var(--ease);box-shadow:0 18px 40px -16px rgba(0,0,0,.45)}
+.vistazo.si{opacity:1;transform:translate(-50%,-110%) scale(1)}
+@media (hover:none){.vistazo{display:none}}
+
+/* sobre + CV */
+.sobre{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--s8)}
+@media (max-width:860px){.sobre{grid-template-columns:1fr;gap:var(--s6)}}
+.declaracion{margin:0;font-size:var(--fs-xl);line-height:1.15;letter-spacing:-.02em;font-weight:420;max-width:24ch}
+.pendiente{color:var(--gris);font-style:italic}
+.sobre p{max-width:62ch}
+.cv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:var(--s6);margin-top:var(--s8)}
+.cv ul{list-style:none;margin:0;padding:0}
+.cv li{display:grid;grid-template-columns:5.5rem 1fr;gap:var(--s3);padding-block:var(--s2);border-top:var(--borde);font-size:var(--fs-s)}
+.cv li .anio{color:var(--gris);font-variant-numeric:tabular-nums}
+
+/* contacto */
+.contacto{padding-bottom:var(--s8)}
+.contacto-grande{display:block;width:fit-content;font-size:clamp(1.75rem,5.5vw,4.5rem);line-height:1;letter-spacing:-.035em;font-weight:650;font-variation-settings:"wdth" 80;text-decoration:none;word-break:break-word}
+.contacto-grande:hover{color:var(--tierra)}
+.contacto-datos{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s7);margin-top:var(--s6);font-size:var(--fs-s)}
+.contacto-datos div span{display:block;color:var(--gris);font-size:var(--fs-xs)}
+footer{border-top:var(--borde);padding-block:var(--s5);font-size:var(--fs-xs);color:var(--gris);display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap}
+
+/* ===== FICHA DE OBRA ===== */
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--muro);color:var(--tinta)}
+dialog::backdrop{background:var(--muro)}
+@media (prefers-reduced-motion:no-preference){
+  dialog[open] .ficha{animation:abrir var(--medio) var(--ease)}
+  @keyframes abrir{from{opacity:0;transform:scale(.985)}}
+}
+.ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,24rem);height:100%}
+.escenario{display:grid;place-items:center;padding:clamp(1rem,5vw,4rem);background:var(--muro-2);min-height:0;position:relative}
+.escenario > img{max-width:100%;height:min(calc(100dvh - 8rem),62rem);width:auto;object-fit:contain;box-shadow:0 24px 50px -24px rgba(0,0,0,.45)}
+.info{display:flex;flex-direction:column;gap:var(--s5);padding:var(--s7) var(--s6) var(--s6);overflow:auto}
+.info h2{font-size:clamp(1.75rem,3vw,2.5rem)}
+.ficha-datos{margin:0;display:grid;gap:var(--s2);font-size:var(--fs-s)}
+.ficha-datos div{display:grid;grid-template-columns:6rem 1fr;gap:var(--s3);border-top:var(--borde);padding-top:var(--s2)}
+.ficha-datos dt{color:var(--gris)}.ficha-datos dd{margin:0}
+.tabs{display:inline-flex;border:var(--borde);border-radius:999px;padding:3px;width:fit-content}
+.tabs button{all:unset;cursor:pointer;min-height:38px;padding-inline:var(--s4);border-radius:999px;font-size:var(--fs-s);display:grid;place-items:center}
+.tabs button[aria-selected="true"]{background:var(--tinta);color:var(--muro)}
+.tabs button:focus-visible{outline:var(--foco)}
+.nota{font-size:var(--fs-xs);color:var(--gris);margin:0}
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding-inline:var(--s5);background:var(--tierra);color:light-dark(#fff,#1A0906);border-radius:999px;text-decoration:none;font-weight:600;width:fit-content;transition:transform var(--rapido) var(--ease)}
+.boton:hover{color:light-dark(#fff,#1A0906)}
+.boton:active{transform:scale(.97)}
+.ficha-nav{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:var(--s3);font-size:var(--fs-xs);color:var(--gris)}
+.redondo{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border:var(--borde);border-radius:50%;color:var(--tinta);background:var(--muro);font-size:1.1rem}
+.redondo:hover{border-color:var(--tinta)}
+.redondo:focus-visible{outline:var(--foco)}
+.cerrar{position:fixed;top:max(var(--s4),env(safe-area-inset-top));right:var(--s4);z-index:2}
+@media (max-width:860px){
+  .ficha{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto;min-height:100%}
+  dialog{overflow:auto}
+  .escenario{padding:var(--s7) var(--s4) var(--s5)}
+  .escenario > img{height:auto;max-height:62dvh}
+  .info{padding:var(--s5) var(--margen) var(--s7)}
+}
+/* vista a escala */
+.escala{position:relative;width:min(100%,900px);background:var(--muro);border-bottom:6px solid var(--linea)}
+.escala .pers{position:absolute;bottom:0;color:var(--gris)}
+.escala .pers svg{width:100%;height:100%;fill:currentColor;opacity:.5}
+.escala .art{position:absolute}
+.escala .art img{width:100%;height:100%;object-fit:contain;box-shadow:0 10px 24px -12px rgba(0,0,0,.45)}
+.escala .regla{position:absolute;font-size:var(--fs-xs);color:var(--gris);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="marca" href="#inicio" aria-label="Juan Francisco González, inicio">
+      <img class="clr" src="/assets/monograma.svg" alt="" width="38" height="34">
+      <img class="osc" src="/assets/monograma-oscuro.svg" alt="" width="38" height="34">
+      <span>Juan Francisco González</span>
+    </a>
+    <nav class="prin" aria-label="Principal / Main">
+      <a class="nl" href="#obra"><span lang="es">Obra</span><span lang="en">Work</span></a>
+      <a class="nl" href="#sobre"><span lang="es">Sobre</span><span lang="en">About</span></a>
+      <a class="nl" href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+      <span class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-l="es">ES</button><span aria-hidden="true">/</span><button type="button" data-l="en">EN</button></span>
+    </nav>
+  </div>
+  <nav class="wrap menu-movil" aria-label="Principal móvil / Main mobile">
+    <a class="nl" href="#obra"><span lang="es">Obra</span><span lang="en">Work</span></a>
+    <a class="nl" href="#sobre"><span lang="es">Sobre</span><span lang="en">About</span></a>
+    <a class="nl" href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <div class="portada">
+    <div class="wrap">
+      <div class="portada-cab">
+        <div>
+          <h1 class="nombre"><span>Juan</span><span>Francisco</span><span>González</span></h1>
+        </div>
+        <button type="button" class="portada-obra" id="portada-obra" data-titulo="Isabela">
+          <img src="/obras/isabela.webp" alt="Isabela, 2015, acrílico sobre lienzo" width="543" height="695" fetchpriority="high">
+          <span class="pie"><i>Isabela</i>, 2015. <span lang="es">Acrílico sobre lienzo, 180 × 140 cm</span><span lang="en">Acrylic on canvas, 180 × 140 cm</span></span>
+        </button>
+      </div>
+      <div class="sub">
+        <p><span lang="es">Pintura entre la abstracción y el reconocimiento. Quito, Ecuador.</span><span lang="en">Painting between abstraction and recognition. Quito, Ecuador.</span></p>
+        <a href="#obra"><span lang="es">Ver obra por series</span><span lang="en">See work by series</span></a>
+      </div>
+    </div>
+    <div class="muro" aria-labelledby="muro-titulo">
+      <h2 class="sr" id="muro-titulo"><span lang="es">Toda la obra a escala</span><span lang="en">All work to scale</span></h2>
+      <div class="muro-pista" id="muro" tabindex="0"></div>
+      <div class="muro-pie">
+        <span><span lang="es">Toda la obra, colgada a su tamaño real. Desliza para recorrer el muro.</span><span lang="en">All the work, hung at its real size. Scroll to walk the wall.</span></span>
+        <span class="muro-flechas">
+          <button type="button" id="muro-izq" aria-label="Anterior / Previous">←</button>
+          <button type="button" id="muro-der" aria-label="Siguiente / Next">→</button>
+        </span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- PRÓXIMA SERIE: cambia el año aquí (dos idiomas) -->
+  <section class="proxima" id="proxima" aria-labelledby="h-proxima">
+    <div class="wrap">
+      <svg class="cordillera" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true"><path d="M0.0 139.5 L2.8 138.8 L11.2 137.7 L22.4 135.5 L47.6 131.8 L61.6 130.3 L78.4 129.1 L92.4 129.5 L117.6 130.9 L132.0 129.9 L150.0 124.8 L165.6 118.4 L194.4 103.1 L209.6 97.4 L226.4 93.8 L239.2 93.6 L260.8 98.7 L273.0 98.1 L288.0 91.4 L300.8 81.4 L324.2 57.3 L335.7 46.1 L346.7 37.0 L353.6 31.8 L363.4 26.8 L368.5 24.6 L374.1 23.0 L378.4 23.0 L385.6 23.6 L389.9 24.9 L395.7 27.1 L401.0 30.3 L411.0 37.2 L418.5 42.5 L430.9 51.1 L444.0 60.2 L471.0 80.1 L485.6 88.2 L502.4 93.0 L515.8 93.1 L539.2 88.5 L552.4 87.8 L568.6 90.3 L582.4 94.9 L607.6 107.1 L621.2 110.4 L636.8 110.0 L649.2 104.7 L670.8 90.9 L682.6 83.4 L696.4 74.7 L707.6 69.0 L727.4 59.6 L737.2 54.6 L746.8 51.3 L753.0 49.1 L762.0 47.3 L767.2 47.7 L773.8 48.9 L779.6 50.5 L790.4 55.3 L797.6 59.3 L808.4 66.3 L819.2 73.3 L840.8 87.8 L853.0 94.1 L868.0 97.7 L880.8 97.7 L904.2 94.6 L917.2 91.4 L932.8 87.1 L945.8 82.2 L969.2 72.0 L981.0 67.4 L993.0 61.7 L1001.2 58.6 L1013.8 52.5 L1020.4 50.5 L1027.6 49.1 L1033.0 49.3 L1042.0 51.4 L1047.8 53.5 L1056.2 58.0 L1064.4 64.5 L1080.6 77.0 L1090.0 83.9 L1102.0 91.3 L1112.6 96.1 L1132.4 103.6 L1143.2 108.4 L1155.8 112.1 L1166.0 115.3 L1184.0 120.7 L1192.0 122.7 L1198.0 124.4 L1200.0 125.2 L1200.0 126.2 L1198.0 126.1 L1192.0 124.6 L1184.0 122.7 L1166.0 117.3 L1155.8 114.2 L1143.2 110.5 L1132.4 105.7 L1112.6 98.2 L1102.0 93.5 L1090.0 86.2 L1080.6 79.5 L1064.4 67.1 L1056.2 60.8 L1047.8 56.6 L1042.0 54.8 L1033.0 52.9 L1027.6 53.0 L1020.4 54.8 L1013.8 57.1 L1001.2 63.4 L993.0 66.8 L981.0 72.7 L969.2 77.5 L945.8 87.8 L932.8 92.8 L917.2 97.1 L904.2 100.3 L880.8 103.2 L868.0 103.1 L853.0 99.3 L840.8 92.7 L819.2 78.0 L808.4 70.7 L797.6 63.4 L790.4 59.1 L779.6 54.1 L773.8 52.3 L767.2 50.9 L762.0 50.5 L753.0 52.2 L746.8 54.5 L737.2 58.0 L727.4 63.0 L707.6 72.7 L696.4 78.7 L682.6 87.7 L670.8 95.4 L649.2 109.6 L636.8 115.2 L621.2 116.0 L607.6 112.9 L582.4 100.9 L568.6 96.5 L552.4 94.2 L539.2 94.9 L515.8 99.5 L502.4 99.3 L485.6 94.4 L471.0 86.1 L444.0 66.0 L430.9 56.5 L418.5 47.6 L411.0 42.0 L401.0 34.7 L395.7 31.2 L389.9 28.6 L385.6 27.1 L378.4 26.2 L374.1 26.0 L368.5 27.6 L363.4 29.7 L353.6 34.6 L346.7 39.9 L335.7 49.1 L324.2 60.4 L300.8 84.6 L288.0 94.8 L273.0 101.6 L260.8 102.4 L239.2 97.4 L226.4 97.7 L209.6 101.5 L194.4 107.2 L165.6 122.4 L150.0 128.8 L132.0 133.9 L117.6 134.7 L92.4 133.1 L78.4 132.5 L61.6 133.4 L47.6 134.6 L22.4 138.0 L11.2 139.8 L2.8 140.5 L0.0 140.5Z"/></svg>
+      <div class="proxima-cuerpo">
+        <div>
+          <span class="proxima-anio"><span lang="es">Nueva serie, 2027</span><span lang="en">New series, 2027</span></span>
+          <h2 id="h-proxima"><span lang="es">Montañas, paisajes y emociones del Ecuador</span><span lang="en">Mountains, landscapes and emotions of Ecuador</span></h2>
+        </div>
+        <div>
+          <p><span lang="es">Una serie nueva toma forma en el taller. Se presentará en 2027.</span><span lang="en">A new series is taking shape in the studio. It will be presented in 2027.</span></p>
+          <a href="mailto:ventas@juanfranciscogonzalez.com?subject=Nueva%20serie%202027"><span lang="es">Quiero saber cuándo se presenta</span><span lang="en">Tell me when it is presented</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="obra" aria-labelledby="h-obra">
+    <div class="wrap">
+      <div class="cab">
+        <h2 id="h-obra"><span lang="es">Obra</span><span lang="en">Work</span></h2>
+        <div class="vista" role="group" aria-label="Vista / View">
+          <button type="button" data-v="series" aria-pressed="true"><span lang="es">Series</span><span lang="en">Series</span></button>
+          <button type="button" data-v="indice" aria-pressed="false"><span lang="es">Índice</span><span lang="en">Index</span></button>
+        </div>
+      </div>
+      <div id="obra-cuerpo"></div>
+    </div>
+  </section>
+
+  <section id="sobre" aria-labelledby="h-sobre">
+    <div class="wrap">
+      <div class="cab"><h2 id="h-sobre"><span lang="es">Sobre el artista</span><span lang="en">About the artist</span></h2></div>
+      <div class="sobre">
+        <p class="declaracion"><span lang="es">Su práctica pictórica explora el territorio ambiguo entre abstracción y reconocimiento.</span><span lang="en">His painting explores the ambiguous territory between abstraction and recognition.</span></p>
+        <div>
+          <p><span lang="es">Juan Francisco González es un artista ecuatoriano cuya práctica pictórica explora el territorio ambiguo entre abstracción y reconocimiento. Sus obras nacen de un proceso de azar controlado, en el que el gesto, el color y la materia hacen emerger inesperadamente figuras humanas, animales, paisajes andinos y formas orgánicas. González trabaja a partir de esas apariciones: decide cuáles revelar, cuáles transformar y cuáles dejar apenas insinuadas, manteniendo la pintura abierta a la mirada del espectador.</span><span lang="en">Juan Francisco González is an Ecuadorian artist whose painting explores the ambiguous territory between abstraction and recognition. His works arise from a process of controlled chance, in which gesture, colour and matter unexpectedly bring forth human figures, animals, Andean landscapes and organic forms. González works from these apparitions: he decides which to reveal, which to transform and which to leave barely suggested, keeping the painting open to the viewer's gaze.</span></p>
+          <p><span lang="es">Más que representar una imagen preconcebida, su trabajo busca activar la memoria y ofrecer una perspectiva nueva sobre algo visto, sentido o vivido anteriormente. Con más de dos décadas de práctica sostenida, ha desarrollado un lenguaje pictórico propio en torno a la percepción, la memoria y la aparición de la imagen. Su obra forma parte de colecciones privadas en Ecuador y otros países.</span><span lang="en">Rather than depicting a preconceived image, his work seeks to activate memory and offer a new perspective on something previously seen, felt or lived. With more than two decades of sustained practice, he has developed his own pictorial language around perception, memory and the emergence of the image. His work is held in private collections in Ecuador and abroad.</span></p>
+          <p class="gris"><span lang="es">Acepta obra por encargo para casas, oficinas y espacios corporativos. Escríbele con las medidas y fotos del espacio.</span><span lang="en">He accepts commissions for homes, offices and corporate spaces. Write with the dimensions and photos of the space.</span></p>
+        </div>
+      </div>
+      <div class="cv" id="cv"></div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contacto" aria-labelledby="h-contacto">
+    <div class="wrap">
+      <div class="cab"><h2 id="h-contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
+        <p class="gris"><span lang="es">Adquisiciones, encargos y exposiciones.</span><span lang="en">Acquisitions, commissions and exhibitions.</span></p></div>
+      <a class="contacto-grande" href="mailto:ventas@juanfranciscogonzalez.com">ventas@juanfranciscogonzalez.com</a>
+      <div class="contacto-datos">
+        <div><span>WhatsApp</span><a href="https://wa.me/593998105114" target="_blank" rel="noopener">+593 99 810 5114</a></div>
+        <div><span>Instagram</span><a href="https://instagram.com/juan.francisco.gonzalez/" target="_blank" rel="noopener">@juan.francisco.gonzalez</a></div>
+        <div><span>Facebook</span><a href="https://www.facebook.com/JuanFranciscoGonzalezarte2045" target="_blank" rel="noopener">Juan Francisco González Arte</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap"><span>© 2026 Juan Francisco González, Quito</span><span><a href="https://instagram.com/juan.francisco.gonzalez/" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="https://wa.me/593998105114" target="_blank" rel="noopener">WhatsApp</a> &nbsp; <a href="mailto:ventas@juanfranciscogonzalez.com">E-mail</a></span><span><span lang="es">Imágenes de las obras © el artista</span><span lang="en">Artwork images © the artist</span></span></footer>
+
+<img class="vistazo" id="vistazo" alt="" aria-hidden="true">
+
+<dialog id="dlg" aria-labelledby="dlg-titulo">
+  <div class="ficha">
+    <div class="escenario" id="escenario" role="tabpanel"></div>
+    <div class="info">
+      <h2 id="dlg-titulo"></h2>
+      <dl class="ficha-datos" id="dlg-datos"></dl>
+      <div class="tabs" role="tablist" aria-label="Vista / View">
+        <button type="button" role="tab" id="tab-obra" aria-controls="escenario" aria-selected="true"><span lang="es">Obra</span><span lang="en">Artwork</span></button>
+        <button type="button" role="tab" id="tab-escala" aria-controls="escenario" aria-selected="false" tabindex="-1"><span lang="es">A escala</span><span lang="en">To scale</span></button>
+      </div>
+      <p class="nota" id="dlg-nota"></p>
+      <a class="boton" id="dlg-cta" href="#contacto"><span lang="es">Preguntar por esta obra</span><span lang="en">Ask about this work</span></a>
+      <div class="ficha-nav">
+        <button type="button" class="redondo" id="dlg-prev" aria-label="Obra anterior / Previous work">←</button>
+        <span id="dlg-pos"></span>
+        <button type="button" class="redondo" id="dlg-next" aria-label="Obra siguiente / Next work">→</button>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="redondo cerrar" id="dlg-cerrar" aria-label="Cerrar / Close">✕</button>
+</dialog>
+
+<script>
+{
+/* ===== CONTENIDO EDITABLE =====
+   Para añadir obra nueva: descomenta la serie "nueva" y añade sus obras al principio de WORKS
+   con serie:"nueva". Foto en /obras (WebP, 1600 px de lado largo). alto y ancho en cm.
+   estado: "disponible" | "consultar" | "coleccion" */
+const SERIES = [
+  // { id:"nueva", es:"Obra nueva", en:"New work", noteEs:"Pinturas recientes.", noteEn:"Recent paintings." },
+  { id:"implicados", es:"Los Implicados", en:"Los Implicados",
+    noteEs:"Expuesta en 2016 y 2017 en Pentasiete Art Studio y en el Aeropuerto Internacional Mariscal Sucre, Quito.",
+    noteEn:"Shown in 2016 and 2017 at Pentasiete Art Studio and Mariscal Sucre International Airport, Quito." },
+  { id:"espigas", es:"Espigas", en:"Espigas", noteEs:"La espiga como trazo: repetición, ritmo y color.", noteEn:"The wheat ear as a brushstroke: repetition, rhythm and colour." },
+  { id:"anterior", es:"Primeras apariciones", en:"First apparitions", noteEs:"Pintura de 2004 a 2013, donde empieza a formarse su lenguaje: figuras que surgen del gesto y el color.", noteEn:"Paintings from 2004 to 2013, where his language begins to take shape: figures emerging from gesture and colour." }
+];
+const WORKS = [
+  {serie: "implicados", titulo:"Bailando en septiembre", anio:"2013", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:120, ancho:90, estado:"consultar", fw:535, fh:708, img:"/obras/bailando-en-septiembre.webp"},
+  {serie: "implicados", titulo:"Isabela", anio:"2015", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:180, ancho:140, estado:"consultar", fw:543, fh:695, img:"/obras/isabela.webp"},
+  {serie: "implicados", titulo:"Bataclán", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:100, estado:"consultar", fw:385, fh:383, img:"/obras/bataclan.webp"},
+  {serie: "implicados", titulo:"Lima", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:140, ancho:155, estado:"consultar", fw:534, fh:487, img:"/obras/lima.webp"},
+  {serie: "implicados", titulo:"El malo", anio:"2015", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:180, ancho:100, estado:"consultar", fw:331, fh:664, img:"/obras/el-malo.webp"},
+  {serie: "implicados", titulo:"La tienda", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:150, estado:"consultar", fw:623, fh:415, img:"/obras/la-tienda.webp"},
+  {serie: "implicados", titulo:"Sinovial", anio:"2015", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:100, estado:"consultar", fw:514, fh:511, img:"/obras/sinovial.webp"},
+  {serie: "implicados", titulo:"El desierto", anio:"2015", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:180, ancho:100, estado:"consultar", fw:363, fh:643, img:"/obras/el-desierto.webp"},
+  {serie: "implicados", titulo:"Portada del próximo disco de los Arctic Monkeys (versión ojalá)", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:100, estado:"consultar", fw:534, fh:532, img:"/obras/portada-del-proximo-disco-de-los-arctic.webp"},
+  {serie: "implicados", titulo:"El puente", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:50, ancho:70, estado:"consultar", fw:583, fh:421, img:"/obras/el-puente.webp"},
+  {serie: "implicados", titulo:"Carnevale", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:90, ancho:60, estado:"consultar", fw:431, fh:643, img:"/obras/carnevale.webp"},
+  {serie: "implicados", titulo:"Timbre agudo y constante", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:60, ancho:100, estado:"consultar", fw:625, fh:375, img:"/obras/timbre-agudo-y-constante.webp"},
+  {serie: "implicados", titulo:"Drone", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:120, ancho:80, estado:"consultar", fw:380, fh:574, img:"/obras/drone.webp"},
+  {serie: "implicados", titulo:"Humus", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:120, ancho:80, estado:"consultar", fw:423, fh:643, img:"/obras/humus.webp"},
+  {serie: "implicados", titulo:"Ederfilia", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:120, ancho:80, estado:"consultar", fw:414, fh:629, img:"/obras/ederfilia.webp"},
+  {serie: "implicados", titulo:"Singularidad", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:120, ancho:80, estado:"consultar", fw:429, fh:652, img:"/obras/singularidad.webp"},
+  {serie: "implicados", titulo:"La foto del sur", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:100, estado:"consultar", fw:470, fh:474, img:"/obras/la-foto-del-sur.webp"},
+  {serie: "implicados", titulo:"El tren de los desconocidos", anio:"2014", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:70, estado:"consultar", fw:567, fh:392, img:"/obras/el-tren-de-los-desconocidos.webp"},
+  {serie: "implicados", titulo:"El lector de barras", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:180, estado:"consultar", fw:653, fh:375, img:"/obras/el-lector-de-barras.webp"},
+  {serie: "implicados", titulo:"Las almas", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:70, estado:"consultar", fw:636, fh:422, img:"/obras/las-almas.webp"},
+  {serie: "implicados", titulo:"Miaja", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:120, ancho:80, estado:"consultar", fw:580, fh:374, img:"/obras/miaja.webp"},
+  {serie: "espigas", titulo:"Espigas negras en fondo blanco", anio:"2013", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:140, ancho:100, estado:"consultar", fw:465, fh:658, img:"/obras/espigas-negras-en-fondo-blanco.webp"},
+  {serie: "espigas", titulo:"Espigas rojas en fondo verde", anio:"2014", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:90, ancho:70, estado:"consultar", fw:555, fh:698, img:"/obras/espigas-rojas-en-fondo-verde.webp"},
+  {serie: "espigas", titulo:"Espigas amarillas en fondo oscuro", anio:"2013", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:140, ancho:100, estado:"consultar", fw:505, fh:695, img:"/obras/espigas-amarillas-en-fondo-oscuro.webp"},
+  {serie: "espigas", titulo:"Espigas amarillas en fondo verde", anio:"2014", tecnica:"Acrílico y papel sobre lienzo", tecnicaEn:"Acrylic and paper on canvas", alto:120, ancho:90, estado:"consultar", fw:517, fh:700, img:"/obras/espigas-amarillas-en-fondo-verde.webp"},
+  {serie: "espigas", titulo:"Espigas blancas en fondo azul oscuro", anio:"2013", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:80, estado:"consultar", fw:560, fh:705, img:"/obras/espigas-blancas-en-fondo-azul-oscuro.webp"},
+  {serie: "espigas", titulo:"Espigas negras en fondo celeste", anio:"2014", tecnica:"Acrílico y papel sobre lienzo", tecnicaEn:"Acrylic and paper on canvas", alto:130, ancho:180, estado:"consultar", fw:716, fh:393, img:"/obras/espigas-negras-en-fondo-celeste.webp"},
+  {serie: "espigas", titulo:"Noche en el páramo", anio:"2005", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:0, ancho:0, estado:"consultar", fw:670, fh:672, img:"/obras/noche-en-el-paramo.webp"},
+  {serie: "anterior", titulo:"Detrás de los cristales", anio:"2005", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:123, ancho:83, estado:"consultar", fw:469, fh:715, img:"/obras/detras-de-los-cristales.webp"},
+  {serie: "anterior", titulo:"Caballo", anio:"2013", tecnica:"Óleo y carboncillo sobre lienzo", tecnicaEn:"Oil and charcoal on canvas", alto:90, ancho:120, estado:"consultar", fw:715, fh:534, img:"/obras/caballo.webp"},
+  {serie: "anterior", titulo:"Mujer que camina", anio:"2013", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:130, ancho:90, estado:"consultar", fw:468, fh:680, img:"/obras/mujer-que-camina.webp"},
+  {serie: "anterior", titulo:"Trova", anio:"2009", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:180, ancho:130, estado:"consultar", fw:485, fh:660, img:"/obras/trova.webp"},
+  {serie: "anterior", titulo:"Ordenanza", anio:"2013", tecnica:"Óleo y carboncillo sobre lienzo", tecnicaEn:"Oil and charcoal on canvas", alto:130, ancho:90, estado:"consultar", fw:460, fh:672, img:"/obras/ordenanza.webp"},
+  {serie: "anterior", titulo:"Abstracto amarillo", anio:"2013", tecnica:"Acrílico y papel sobre lienzo", tecnicaEn:"Acrylic and paper on canvas", alto:90, ancho:60, estado:"consultar", fw:435, fh:667, img:"/obras/abstracto-amarillo.webp"},
+  {serie: "anterior", titulo:"Feral", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:120, ancho:100, estado:"consultar", fw:591, fh:708, img:"/obras/feral.webp"},
+  {serie: "anterior", titulo:"Bailarinas", anio:"2004", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:40, estado:"consultar", fw:585, fh:719, img:"/obras/bailarinas.webp"},
+  {serie: "anterior", titulo:"Espejo", anio:"2006", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:176, ancho:140, estado:"consultar", fw:533, fh:671, img:"/obras/espejo.webp"},
+  {serie: "anterior", titulo:"Retrato", anio:"2009", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:90, ancho:60, estado:"consultar", fw:477, fh:686, img:"/obras/retrato.webp"},
+  {serie: "anterior", titulo:"Montpellier", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:150, ancho:100, estado:"consultar", fw:441, fh:666, img:"/obras/montpellier.webp"},
+  {serie: "anterior", titulo:"Pescados raros", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:90, ancho:50, estado:"consultar", fw:710, fh:383, img:"/obras/pescados-raros.webp"}
+];
+const SOLO = [
+  { y:"2016–17", es:"<i>Los Implicados</i>, Aeropuerto Internacional Mariscal Sucre, Quito", en:"<i>Los Implicados</i>, Mariscal Sucre International Airport, Quito" },
+  { y:"2016", es:"<i>Los Implicados</i>, Pentasiete Art Studio, Quito", en:"<i>Los Implicados</i>, Pentasiete Art Studio, Quito" },
+  { y:"2013", es:"Studio Noa, Quito, Cumbayá y Guayaquil", en:"Studio Noa, Quito, Cumbayá and Guayaquil" },
+  { y:"2012", es:"Galería Último Piso, Quito", en:"Último Piso Gallery, Quito" },
+  { y:"2007", es:"Mumbai, Quito", en:"Mumbai, Quito" }
+];
+const GROUP = [
+  { y:"2026", es:"<i>Solidaridad</i>, exposición colectiva, 23 de septiembre de 2026", en:"<i>Solidaridad</i>, group exhibition, 23 September 2026" },
+  { y:"2017", es:"<i>San Violentín</i>, Pentasiete Art Studio, Quito", en:"<i>San Violentín</i>, Pentasiete Art Studio, Quito" },
+  { y:"2015", es:"Galería Ghibli, Quito", en:"Ghibli Gallery, Quito" },
+  { y:"2011", es:"<i>Arte a dos manos</i>, Quito", en:"<i>Arte a dos manos</i>, Quito" },
+  { y:"2008", es:"Premio Mariano Aguilera, exposición de seleccionados, Quito", en:"Mariano Aguilera Prize, selected artists exhibition, Quito" }
+];
+const EDU = [
+  { y:"2015", es:"Klein Artist Works, Estados Unidos", en:"Klein Artist Works, USA" },
+  { y:"2005", es:"Fotografía, Alianza Francesa, Quito", en:"Photography, Alliance Française, Quito" },
+  { y:"1999–2004", es:"Subespecialización en Artes Contemporáneas, Universidad San Francisco de Quito, con Marcelo Aguirre, Francisco Villareal y Mariola Kwasek", en:"Minor in Contemporary Arts, Universidad San Francisco de Quito, with Marcelo Aguirre, Francisco Villareal and Mariola Kwasek" },
+  { y:"1998", es:"Dibujo y pintura con Mladen Karan, Florencia", en:"Drawing and painting with Mladen Karan, Florence" },
+  { y:"1995", es:"Dibujo de figura con Howard Taikeff, Universidad San Francisco de Quito", en:"Figure drawing with Howard Taikeff, Universidad San Francisco de Quito" }
+];
+
+const root = document.documentElement;
+const L = () => root.lang === "en" ? "en" : "es";
+const T = {
+  es:{disponible:"Disponible", consultar:"Consultar disponibilidad", coleccion:"Colección privada", solo:"Exposiciones individuales", group:"Exposiciones colectivas", edu:"Formación", obras:n=>`${n} obras`, tecnica:"Técnica", medidas:"Medidas", anio:"Año", estado:"Estado", titulo:"Título", serie:"Serie", sinMedidas:"Medidas por confirmar", escalaNota:"Figura humana de 1,70 m. Obra colgada con su centro a 1,50 m del suelo.", obraNota:"Pulsa «A escala» para verla en una pared junto a una persona.", de:"de", consulta:"Consulta: "},
+  en:{disponible:"Available", consultar:"Ask about availability", coleccion:"Private collection", solo:"Solo exhibitions", group:"Group exhibitions", edu:"Education", obras:n=>`${n} works`, tecnica:"Medium", medidas:"Size", anio:"Year", estado:"Status", titulo:"Title", serie:"Series", sinMedidas:"Size to be confirmed", escalaNota:"Human figure 1.70 m tall. Work hung with its centre 1.50 m from the floor.", obraNota:"Press “To scale” to see it on a wall next to a person.", de:"of", consulta:"Enquiry: "}
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => (Math.round(n*10)/10).toLocaleString(L()==="en"?"en-US":"es-EC");
+const tec = w => L()==="en" ? (w.tecnicaEn || w.tecnica) : w.tecnica;
+const dims = w => (w.alto && w.ancho) ? `${fmt(w.alto)} × ${fmt(w.ancho)} cm` : T[L()].sinMedidas;
+const H = w => w.alto || 100;
+const W = w => w.ancho || 100;
+const serieDe = w => SERIES.find(s => s.id === w.serie);
+let vista = "series", abierta = -1, modo = "obra";
+
+/* --- muro --- */
+const PERSONA = `<svg viewBox="0 0 46 170" aria-hidden="true"><circle cx="23" cy="11" r="10"/><path d="M13 24h20a6 6 0 0 1 6 6v50a3 3 0 0 1-6 0V36h-1v126a4 4 0 0 1-8 0V90h-2v72a4 4 0 0 1-8 0V36h-1v44a3 3 0 0 1-6 0V30a6 6 0 0 1 6-6z"/></svg>`;
+function pintarMuro(){
+  const persona = `<div class="persona" style="--i:0" aria-hidden="true">${PERSONA}<small>1,70 m</small></div>`;
+  document.getElementById("muro").innerHTML = persona + WORKS.map((w,i) =>
+    (i===0 || WORKS[i-1].serie !== w.serie ? `<a class="marca-serie" href="#serie-${w.serie}" style="--i:${Math.min(i+1,14)}">${esc(serieDe(w)?.[L()]||"")}</a>` : "") +
+    `<button class="cuadro" type="button" data-i="${i}" style="--h:${H(w)};--i:${Math.min(i+1,14)}" aria-label="${esc(w.titulo)}, ${esc(w.anio)}">
+      <img src="${esc(w.img)}" alt="" width="${w.fw}" height="${w.fh}" loading="${i<8?"eager":"lazy"}" decoding="async">
+      <span class="rotulo" aria-hidden="true"><i>${esc(w.titulo)}</i>, ${esc(w.anio)}<br>${dims(w)}</span>
+    </button>`).join("");
+}
+const pista = document.getElementById("muro");
+document.getElementById("muro-izq").onclick = () => pista.scrollBy({left:-pista.clientWidth*.8, behavior:"smooth"});
+document.getElementById("muro-der").onclick = () => pista.scrollBy({left: pista.clientWidth*.8, behavior:"smooth"});
+{ // arrastrar con el ratón
+  let x0 = 0, s0 = 0, movido = false, abajo = false;
+  pista.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; abajo = true; movido = false; x0 = e.clientX; s0 = pista.scrollLeft; });
+  window.addEventListener("pointermove", e => { if (!abajo) return; const d = e.clientX - x0; if (Math.abs(d) > 4) { movido = true; pista.classList.add("arrastrando"); } pista.scrollLeft = s0 - d; });
+  window.addEventListener("pointerup", () => { abajo = false; pista.classList.remove("arrastrando"); });
+  pista.addEventListener("click", e => { if (movido) { e.preventDefault(); e.stopPropagation(); movido = false; } }, true);
+}
+pista.addEventListener("click", e => { const b = e.target.closest(".cuadro"); if (b) abrir(+b.dataset.i); });
+
+/* --- obra: series o índice --- */
+function pintarObra(){
+  const t = T[L()], cuerpo = document.getElementById("obra-cuerpo");
+  if (vista === "series") {
+    cuerpo.innerHTML = SERIES.map(s => {
+      const lista = WORKS.map((w,i)=>({w,i})).filter(o => o.w.serie === s.id);
+      if (!lista.length) return "";
+      const anios = lista.map(o => +o.w.anio).filter(Boolean);
+      const rango = anios.length ? (Math.min(...anios) === Math.max(...anios) ? Math.min(...anios) : `${Math.min(...anios)}–${Math.max(...anios)}`) : "";
+      return `<article class="serie" id="serie-${s.id}" aria-labelledby="st-${s.id}">
+        <div class="serie-cab"><h3 class="serie-titulo" id="st-${s.id}">${esc(s[L()])}</h3>
+          <p class="serie-dato"><b>${rango}, ${t.obras(lista.length)}</b>${esc(L()==="en"?s.noteEn:s.noteEs)}</p></div>
+        <div class="rejilla">${lista.map(({w,i}) =>
+          `<button class="obra" type="button" data-i="${i}" style="--ar:${(w.fw/w.fh).toFixed(4)}"><img src="${esc(w.img)}" alt="${esc(w.titulo)}" width="${w.fw}" height="${w.fh}" loading="lazy" decoding="async"><span class="pie"><i>${esc(w.titulo)}</i>, ${esc(w.anio)}<br>${esc(tec(w))}, ${dims(w)}</span></button>`).join("")}</div>
+      </article>`;
+    }).join("");
+  } else {
+    const filas = WORKS.map((w,i)=>({w,i})).sort((a,b)=> (+b.w.anio)-(+a.w.anio) || a.w.titulo.localeCompare(b.w.titulo));
+    cuerpo.innerHTML = `<table class="indice"><caption class="sr">${L()==="en"?"Index of works":"Índice de obras"}</caption>
+      <thead><tr><th scope="col">${t.titulo}</th><th scope="col" class="num">${t.anio}</th><th scope="col" class="ocultar-movil">${t.serie}</th><th scope="col" class="ocultar-movil">${t.tecnica}</th><th scope="col" class="ocultar-movil">${t.medidas}</th></tr></thead>
+      <tbody>${filas.map(({w,i}) => `<tr class="fila" data-i="${i}" data-img="${esc(w.img)}"><td><button type="button" data-i="${i}">${esc(w.titulo)}</button></td><td class="num">${esc(w.anio)}</td><td class="ocultar-movil">${esc(serieDe(w)?.[L()]||"")}</td><td class="ocultar-movil">${esc(tec(w))}</td><td class="ocultar-movil num">${dims(w)}</td></tr>`).join("")}</tbody></table>`;
+  }
+  document.querySelectorAll(".vista button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === vista)));
+}
+const cuerpo = document.getElementById("obra-cuerpo");
+cuerpo.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) abrir(+b.dataset.i); });
+document.querySelector(".vista").addEventListener("click", e => { const b = e.target.closest("button[data-v]"); if (!b) return; vista = b.dataset.v; pintarObra(); });
+{ // vistazo en el índice
+  const v = document.getElementById("vistazo");
+  cuerpo.addEventListener("pointermove", e => { const f = e.target.closest("tr.fila"); if (!f || e.pointerType !== "mouse") { v.classList.remove("si"); return; } if (v.dataset.src !== f.dataset.img) { v.src = f.dataset.img; v.dataset.src = f.dataset.img; } v.style.left = e.clientX + "px"; v.style.top = e.clientY + "px"; v.classList.add("si"); });
+  cuerpo.addEventListener("pointerleave", () => v.classList.remove("si"));
+}
+
+/* --- CV --- */
+function pintarCV(){
+  const t = T[L()];
+  const lista = arr => `<ul>${arr.map(x => `<li><span class="anio">${esc(x.y)}</span><span>${x[L()]}</span></li>`).join("")}</ul>`;
+  document.getElementById("cv").innerHTML = `<div><h3>${t.solo}</h3>${lista(SOLO)}</div><div><h3>${t.group}</h3>${lista(GROUP)}</div><div><h3>${t.edu}</h3>${lista(EDU)}</div>`;
+}
+
+/* --- ficha --- */
+const dlg = document.getElementById("dlg"), tabObra = document.getElementById("tab-obra"), tabEscala = document.getElementById("tab-escala");
+function escalaHtml(w){
+  const h = H(w), a = W(w);
+  const paredW = Math.max(420, a*1.9 + 140), paredH = Math.max(270, h + 90, paredW*.56);
+  const centro = Math.max(150, h/2 + 40), pct = (cm, tot) => (cm/tot*100) + "%";
+  const artL = (paredW - a)/2 + paredW*.08, perW = 46, perL = Math.max(20, artL - perW - 60);
+  return `<div class="escala" style="aspect-ratio:${paredW}/${paredH}" role="img" aria-label="${esc(dims(w))}. ${esc(T[L()].escalaNota)}">
+    <div class="pers" style="left:${pct(perL,paredW)};width:${pct(perW,paredW)};height:${pct(170,paredH)}">${PERSONA}</div>
+    <div class="art" style="left:${pct(artL,paredW)};bottom:${pct(centro-h/2,paredH)};width:${pct(a,paredW)};height:${pct(h,paredH)}"><img src="${esc(w.img)}" alt=""></div>
+    <div class="regla" style="left:${pct(artL,paredW)};bottom:${pct(centro+h/2+6,paredH)}">${w.ancho?fmt(a)+" cm":""}</div></div>`;
+}
+function pintarFicha(){
+  const w = WORKS[abierta], t = T[L()];
+  document.getElementById("escenario").innerHTML = modo === "escala" ? escalaHtml(w) : `<img src="${esc(w.img)}" alt="${esc(w.titulo)}">`;
+  document.getElementById("escenario").setAttribute("aria-labelledby", modo === "escala" ? "tab-escala" : "tab-obra");
+  [[tabObra,"obra"],[tabEscala,"escala"]].forEach(([b,v]) => { b.setAttribute("aria-selected", String(modo===v)); b.tabIndex = modo===v ? 0 : -1; });
+  tabEscala.hidden = !(w.alto && w.ancho);
+  document.getElementById("dlg-titulo").textContent = w.titulo;
+  document.getElementById("dlg-datos").innerHTML = [[t.anio,w.anio],[t.tecnica,tec(w)],[t.medidas,dims(w)+(w.alto&&w.ancho?` (${fmt(w.alto/2.54)} × ${fmt(w.ancho/2.54)} in)`:"")],[t.serie,serieDe(w)?.[L()]||""],[t.estado,t[w.estado]||t.consultar]]
+    .map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+  document.getElementById("dlg-nota").textContent = modo === "escala" ? t.escalaNota : (w.alto && w.ancho ? t.obraNota : "");
+  const cta = document.getElementById("dlg-cta");
+  cta.hidden = w.estado === "coleccion";
+  cta.href = `mailto:ventas@juanfranciscogonzalez.com?subject=${encodeURIComponent(t.consulta + w.titulo)}`;
+  document.getElementById("dlg-pos").textContent = `${abierta+1} ${t.de} ${WORKS.length}`;
+}
+let volverA = null;
+const slugDe = w => w.img.replace(/^\/?obras\//,"").replace(/\.webp$/,"");
+function marcarURL(){ try { history.replaceState(null, "", abierta > -1 ? "#obra/" + slugDe(WORKS[abierta]) : location.pathname + location.search); } catch(_){} }
+function abrir(i){ if (i < 0) return; volverA = document.activeElement; abierta = i; modo = "obra"; pintarFicha(); marcarURL(); if (!dlg.open) dlg.showModal(); }
+function mover(d){ abierta = (abierta + d + WORKS.length) % WORKS.length; modo = "obra"; pintarFicha(); marcarURL(); }
+function verModo(v, foco){ modo = v; pintarFicha(); if (foco) (v==="obra"?tabObra:tabEscala).focus(); }
+tabObra.onclick = () => verModo("obra"); tabEscala.onclick = () => verModo("escala");
+document.querySelector(".tabs").addEventListener("keydown", e => { if (e.key==="ArrowRight"||e.key==="ArrowLeft"){ e.preventDefault(); e.stopPropagation(); if(!tabEscala.hidden) verModo(modo==="obra"?"escala":"obra", true); } });
+document.getElementById("dlg-prev").onclick = () => mover(-1);
+document.getElementById("dlg-next").onclick = () => mover(1);
+document.getElementById("dlg-cerrar").onclick = () => dlg.close();
+dlg.addEventListener("keydown", e => { if (e.target.closest(".tabs")) return; if (e.key==="ArrowRight") mover(1); else if (e.key==="ArrowLeft") mover(-1); });
+dlg.addEventListener("close", () => { abierta = -1; marcarURL(); volverA?.focus?.(); });
+{ // deslizar en móvil para pasar de obra
+  let x0 = null;
+  document.getElementById("escenario").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive:true});
+  document.getElementById("escenario").addEventListener("touchend", e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) mover(d < 0 ? 1 : -1); x0 = null; });
+}
+
+document.getElementById("portada-obra").onclick = () => abrir(WORKS.findIndex(w => w.titulo === "Isabela"));
+/* --- idioma --- */
+function pintarTodo(){
+  document.querySelectorAll(".idioma button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === L())));
+  pintarMuro(); pintarObra(); pintarCV(); if (abierta > -1) pintarFicha();
+}
+document.querySelector(".idioma").addEventListener("click", e => { const b = e.target.closest("button[data-l]"); if (!b) return; root.lang = b.dataset.l; try{localStorage.setItem("jfg-lang", b.dataset.l)}catch(_){} pintarTodo(); });
+try { if (localStorage.getItem("jfg-lang") === "en") root.lang = "en"; } catch(_){}
+pintarTodo();
+{ const m = location.hash.match(/^#obra\/(.+)$/); if (m) abrir(WORKS.findIndex(w => slugDe(w) === decodeURIComponent(m[1]))); }
+}
+</script>
+</body>
+</html>
