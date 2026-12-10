@@ -9,7 +9,8 @@ Cada versión queda guardada en GitHub como una rama `versiones/vN` (por ejemplo
 | v3 | 2026-12-10 | Tipografía más legible (Instrument Sans), «Obra anterior» pasa a «Primeras apariciones», exposición *Solidaridad* 2026, nuevo WhatsApp. |
 | v4 | 2026-12-10 | Series en filas que se leen de izquierda a derecha, marcas de serie en el muro, la obra más grande en la ficha, enlace directo para compartir cada obra (#obra/nombre), pie con contactos y medidas de las fotos para que nada salte al cargar. |
 | v5 | 2026-12-10 | El muro ya no captura la rueda del ratón (se recorre arrastrando, con flechas o con el trackpad). Además, cada versión se puede ver en su propia dirección: /v1/, /v2/, /v3/, /v4/ y /v5/. |
-| v6 | 2026-12-10 | SEO: título y descripción con palabras clave, datos estructurados del artista y de las 40 obras, sitemap con imágenes, imagen para compartir, redirecciones de la web vieja, página 404 y las copias /vN/ fuera de Google. |
+| v6 | 2026-12-10 | Foto de «Trova» retocada: luz pareja, sin el reflejo del foco (original guardado en originales/trova-original.webp). |
+| v7 | 2026-12-10 | SEO: título y descripción con palabras clave, datos estructurados del artista y de las 40 obras, sitemap con imágenes, imagen para compartir, redirecciones de la web vieja, página 404 y las copias /vN/ fuera de Google. |
 
 ## Ver cada versión
 
