@@ -1,6 +1,6 @@
 # Versiones de la web
 
-Cada versión queda guardada como etiqueta de git (`v1`, `v2`…). Para volver a una, basta pedírselo a Claude: restaura los archivos de esa etiqueta y la publica.
+Cada versión queda guardada en GitHub como una rama `versiones/vN` (por ejemplo `versiones/v2`). El servidor no acepta etiquetas de git, por eso se usan ramas. Para volver a una, basta pedírselo a Claude: restaura los archivos de esa etiqueta y la publica.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
