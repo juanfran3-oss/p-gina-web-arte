@@ -153,6 +153,8 @@ nav.prin{display:flex;align-items:center;gap:var(--s1)}
 .cuadro .rotulo{position:absolute;left:0;top:calc(100% + var(--s3));width:max-content;max-width:26ch;font-size:var(--fs-xs);line-height:1.35;color:var(--gris);opacity:0;transition:opacity var(--rapido) var(--ease)}
 .cuadro:hover .rotulo,.cuadro:focus-visible .rotulo{opacity:1}
 .rotulo i{color:var(--tinta);font-style:normal;font-weight:600}
+.marca-serie{flex:none;align-self:flex-start;margin-top:var(--s2);padding-left:var(--s3);border-left:2px solid var(--tierra);font-size:var(--fs-s);font-weight:600;text-decoration:none;max-width:9rem;line-height:1.2;margin-right:calc(var(--s5) * -1)}
+.marca-serie:hover{color:var(--tierra)}
 .persona{flex:none;height:calc(170 / 200 * var(--muro-alto));align-self:center;display:flex;align-items:flex-end;gap:var(--s2);color:var(--gris)}
 .persona svg{height:100%;width:auto;fill:none;stroke:currentColor;stroke-width:1.2;opacity:.6}
 .persona small{writing-mode:vertical-rl;transform:rotate(180deg);font-size:var(--fs-xs)}
@@ -162,7 +164,7 @@ nav.prin{display:flex;align-items:center;gap:var(--s1)}
 .muro-pie button:focus-visible{outline:var(--foco)}
 .muro-flechas{display:flex;gap:var(--s2)}
 @media (prefers-reduced-motion:no-preference){
-  .muro-pista .cuadro,.muro-pista .persona{animation:colgar var(--lento) var(--ease) both;animation-delay:calc(var(--i) * 45ms + 150ms)}
+  .muro-pista .cuadro,.muro-pista .persona,.muro-pista .marca-serie{animation:colgar var(--lento) var(--ease) both;animation-delay:calc(var(--i) * 45ms + 150ms)}
   @keyframes colgar{from{opacity:0;filter:blur(10px) saturate(.2)}}
 }
 
@@ -198,9 +200,11 @@ h3{margin:0 0 var(--s3);font-size:var(--fs-m);font-weight:600}
 .serie-dato{font-size:var(--fs-s);color:var(--gris);margin:0}
 .serie-dato b{display:block;color:var(--tinta);font-weight:600;margin-bottom:var(--s1)}
 @media (max-width:760px){.serie-cab{grid-template-columns:1fr}}
-.rejilla{columns:4 16rem;column-gap:var(--s5)}
-.obra{all:unset;display:block;break-inside:avoid;margin-bottom:var(--s6);cursor:pointer;width:100%}
-.obra img{width:100%;height:auto;background:var(--muro-2);transition:opacity var(--rapido) var(--ease)}
+.rejilla{--fila:clamp(170px,22vw,330px);display:flex;flex-wrap:wrap;gap:var(--s6) var(--s5)}
+.rejilla::after{content:"";flex:10 1 0}
+@media (max-width:600px){.rejilla{--fila:150px;gap:var(--s5) var(--s3)}}
+.obra{all:unset;display:block;cursor:pointer;flex:var(--ar) 1 calc(var(--ar) * var(--fila));min-width:0;max-width:calc(var(--ar) * var(--fila) * 1.6)}
+.obra img{width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;background:var(--muro-2);transition:opacity var(--rapido) var(--ease)}
 .obra:hover img{opacity:.9}
 .obra:focus-visible{outline:var(--foco);outline-offset:4px}
 .obra .pie{display:block;margin-top:var(--s2);font-size:var(--fs-xs);line-height:1.4;color:var(--gris)}
@@ -250,7 +254,7 @@ dialog::backdrop{background:var(--muro)}
 }
 .ficha{display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,24rem);height:100%}
 .escenario{display:grid;place-items:center;padding:clamp(1rem,5vw,4rem);background:var(--muro-2);min-height:0;position:relative}
-.escenario > img{max-width:100%;max-height:calc(100dvh - 8rem);width:auto;height:auto;object-fit:contain;box-shadow:0 24px 50px -24px rgba(0,0,0,.45)}
+.escenario > img{max-width:100%;height:min(calc(100dvh - 8rem),62rem);width:auto;object-fit:contain;box-shadow:0 24px 50px -24px rgba(0,0,0,.45)}
 .info{display:flex;flex-direction:column;gap:var(--s5);padding:var(--s7) var(--s6) var(--s6);overflow:auto}
 .info h2{font-size:clamp(1.75rem,3vw,2.5rem)}
 .ficha-datos{margin:0;display:grid;gap:var(--s2);font-size:var(--fs-s)}
@@ -273,7 +277,7 @@ dialog::backdrop{background:var(--muro)}
   .ficha{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto;min-height:100%}
   dialog{overflow:auto}
   .escenario{padding:var(--s7) var(--s4) var(--s5)}
-  .escenario > img{max-height:62dvh}
+  .escenario > img{height:auto;max-height:62dvh}
   .info{padding:var(--s5) var(--margen) var(--s7)}
 }
 /* vista a escala */
@@ -398,7 +402,7 @@ dialog::backdrop{background:var(--muro)}
   </section>
 </main>
 
-<footer class="wrap"><span>© 2026 Juan Francisco González</span><span><span lang="es">Imágenes de las obras © el artista</span><span lang="en">Artwork images © the artist</span></span></footer>
+<footer class="wrap"><span>© 2026 Juan Francisco González, Quito</span><span><a href="https://instagram.com/juan.francisco.gonzalez/" target="_blank" rel="noopener">Instagram</a> &nbsp; <a href="https://wa.me/593998105114" target="_blank" rel="noopener">WhatsApp</a> &nbsp; <a href="mailto:ventas@juanfranciscogonzalez.com">E-mail</a></span><span><span lang="es">Imágenes de las obras © el artista</span><span lang="en">Artwork images © the artist</span></span></footer>
 
 <img class="vistazo" id="vistazo" alt="" aria-hidden="true">
 
@@ -439,46 +443,46 @@ const SERIES = [
   { id:"anterior", es:"Primeras apariciones", en:"First apparitions", noteEs:"Pintura de 2004 a 2013, donde empieza a formarse su lenguaje: figuras que surgen del gesto y el color.", noteEn:"Paintings from 2004 to 2013, where his language begins to take shape: figures emerging from gesture and colour." }
 ];
 const WORKS = [
-  {serie: "implicados", titulo:"Bailando en septiembre", anio:"2013", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:120, ancho:90, estado:"consultar", img:"obras/bailando-en-septiembre.webp"},
-  {serie: "implicados", titulo:"Isabela", anio:"2015", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:180, ancho:140, estado:"consultar", img:"obras/isabela.webp"},
-  {serie: "implicados", titulo:"Bataclán", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:100, estado:"consultar", img:"obras/bataclan.webp"},
-  {serie: "implicados", titulo:"Lima", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:140, ancho:155, estado:"consultar", img:"obras/lima.webp"},
-  {serie: "implicados", titulo:"El malo", anio:"2015", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:180, ancho:100, estado:"consultar", img:"obras/el-malo.webp"},
-  {serie: "implicados", titulo:"La tienda", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:150, estado:"consultar", img:"obras/la-tienda.webp"},
-  {serie: "implicados", titulo:"Sinovial", anio:"2015", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:100, estado:"consultar", img:"obras/sinovial.webp"},
-  {serie: "implicados", titulo:"El desierto", anio:"2015", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:180, ancho:100, estado:"consultar", img:"obras/el-desierto.webp"},
-  {serie: "implicados", titulo:"Portada del próximo disco de los Arctic Monkeys (versión ojalá)", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:100, estado:"consultar", img:"obras/portada-del-proximo-disco-de-los-arctic.webp"},
-  {serie: "implicados", titulo:"El puente", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:50, ancho:70, estado:"consultar", img:"obras/el-puente.webp"},
-  {serie: "implicados", titulo:"Carnevale", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:90, ancho:60, estado:"consultar", img:"obras/carnevale.webp"},
-  {serie: "implicados", titulo:"Timbre agudo y constante", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:60, ancho:100, estado:"consultar", img:"obras/timbre-agudo-y-constante.webp"},
-  {serie: "implicados", titulo:"Drone", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:120, ancho:80, estado:"consultar", img:"obras/drone.webp"},
-  {serie: "implicados", titulo:"Humus", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:120, ancho:80, estado:"consultar", img:"obras/humus.webp"},
-  {serie: "implicados", titulo:"Ederfilia", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:120, ancho:80, estado:"consultar", img:"obras/ederfilia.webp"},
-  {serie: "implicados", titulo:"Singularidad", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:120, ancho:80, estado:"consultar", img:"obras/singularidad.webp"},
-  {serie: "implicados", titulo:"La foto del sur", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:100, estado:"consultar", img:"obras/la-foto-del-sur.webp"},
-  {serie: "implicados", titulo:"El tren de los desconocidos", anio:"2014", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:70, estado:"consultar", img:"obras/el-tren-de-los-desconocidos.webp"},
-  {serie: "implicados", titulo:"El lector de barras", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:180, estado:"consultar", img:"obras/el-lector-de-barras.webp"},
-  {serie: "implicados", titulo:"Las almas", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:70, estado:"consultar", img:"obras/las-almas.webp"},
-  {serie: "implicados", titulo:"Miaja", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:120, ancho:80, estado:"consultar", img:"obras/miaja.webp"},
-  {serie: "espigas", titulo:"Espigas negras en fondo blanco", anio:"2013", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:140, ancho:100, estado:"consultar", img:"obras/espigas-negras-en-fondo-blanco.webp"},
-  {serie: "espigas", titulo:"Espigas rojas en fondo verde", anio:"2014", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:90, ancho:70, estado:"consultar", img:"obras/espigas-rojas-en-fondo-verde.webp"},
-  {serie: "espigas", titulo:"Espigas amarillas en fondo oscuro", anio:"2013", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:140, ancho:100, estado:"consultar", img:"obras/espigas-amarillas-en-fondo-oscuro.webp"},
-  {serie: "espigas", titulo:"Espigas amarillas en fondo verde", anio:"2014", tecnica:"Acrílico y papel sobre lienzo", tecnicaEn:"Acrylic and paper on canvas", alto:120, ancho:90, estado:"consultar", img:"obras/espigas-amarillas-en-fondo-verde.webp"},
-  {serie: "espigas", titulo:"Espigas blancas en fondo azul oscuro", anio:"2013", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:80, estado:"consultar", img:"obras/espigas-blancas-en-fondo-azul-oscuro.webp"},
-  {serie: "espigas", titulo:"Espigas negras en fondo celeste", anio:"2014", tecnica:"Acrílico y papel sobre lienzo", tecnicaEn:"Acrylic and paper on canvas", alto:130, ancho:180, estado:"consultar", img:"obras/espigas-negras-en-fondo-celeste.webp"},
-  {serie: "espigas", titulo:"Noche en el páramo", anio:"2005", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:0, ancho:0, estado:"consultar", img:"obras/noche-en-el-paramo.webp"},
-  {serie: "anterior", titulo:"Detrás de los cristales", anio:"2005", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:123, ancho:83, estado:"consultar", img:"obras/detras-de-los-cristales.webp"},
-  {serie: "anterior", titulo:"Caballo", anio:"2013", tecnica:"Óleo y carboncillo sobre lienzo", tecnicaEn:"Oil and charcoal on canvas", alto:90, ancho:120, estado:"consultar", img:"obras/caballo.webp"},
-  {serie: "anterior", titulo:"Mujer que camina", anio:"2013", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:130, ancho:90, estado:"consultar", img:"obras/mujer-que-camina.webp"},
-  {serie: "anterior", titulo:"Trova", anio:"2009", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:180, ancho:130, estado:"consultar", img:"obras/trova.webp"},
-  {serie: "anterior", titulo:"Ordenanza", anio:"2013", tecnica:"Óleo y carboncillo sobre lienzo", tecnicaEn:"Oil and charcoal on canvas", alto:130, ancho:90, estado:"consultar", img:"obras/ordenanza.webp"},
-  {serie: "anterior", titulo:"Abstracto amarillo", anio:"2013", tecnica:"Acrílico y papel sobre lienzo", tecnicaEn:"Acrylic and paper on canvas", alto:90, ancho:60, estado:"consultar", img:"obras/abstracto-amarillo.webp"},
-  {serie: "anterior", titulo:"Feral", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:120, ancho:100, estado:"consultar", img:"obras/feral.webp"},
-  {serie: "anterior", titulo:"Bailarinas", anio:"2004", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:40, estado:"consultar", img:"obras/bailarinas.webp"},
-  {serie: "anterior", titulo:"Espejo", anio:"2006", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:176, ancho:140, estado:"consultar", img:"obras/espejo.webp"},
-  {serie: "anterior", titulo:"Retrato", anio:"2009", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:90, ancho:60, estado:"consultar", img:"obras/retrato.webp"},
-  {serie: "anterior", titulo:"Montpellier", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:150, ancho:100, estado:"consultar", img:"obras/montpellier.webp"},
-  {serie: "anterior", titulo:"Pescados raros", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:90, ancho:50, estado:"consultar", img:"obras/pescados-raros.webp"}
+  {serie: "implicados", titulo:"Bailando en septiembre", anio:"2013", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:120, ancho:90, estado:"consultar", fw:535, fh:708, img:"obras/bailando-en-septiembre.webp"},
+  {serie: "implicados", titulo:"Isabela", anio:"2015", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:180, ancho:140, estado:"consultar", fw:543, fh:695, img:"obras/isabela.webp"},
+  {serie: "implicados", titulo:"Bataclán", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:100, estado:"consultar", fw:385, fh:383, img:"obras/bataclan.webp"},
+  {serie: "implicados", titulo:"Lima", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:140, ancho:155, estado:"consultar", fw:534, fh:487, img:"obras/lima.webp"},
+  {serie: "implicados", titulo:"El malo", anio:"2015", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:180, ancho:100, estado:"consultar", fw:331, fh:664, img:"obras/el-malo.webp"},
+  {serie: "implicados", titulo:"La tienda", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:150, estado:"consultar", fw:623, fh:415, img:"obras/la-tienda.webp"},
+  {serie: "implicados", titulo:"Sinovial", anio:"2015", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:100, estado:"consultar", fw:514, fh:511, img:"obras/sinovial.webp"},
+  {serie: "implicados", titulo:"El desierto", anio:"2015", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:180, ancho:100, estado:"consultar", fw:363, fh:643, img:"obras/el-desierto.webp"},
+  {serie: "implicados", titulo:"Portada del próximo disco de los Arctic Monkeys (versión ojalá)", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:100, estado:"consultar", fw:534, fh:532, img:"obras/portada-del-proximo-disco-de-los-arctic.webp"},
+  {serie: "implicados", titulo:"El puente", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:50, ancho:70, estado:"consultar", fw:583, fh:421, img:"obras/el-puente.webp"},
+  {serie: "implicados", titulo:"Carnevale", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:90, ancho:60, estado:"consultar", fw:431, fh:643, img:"obras/carnevale.webp"},
+  {serie: "implicados", titulo:"Timbre agudo y constante", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:60, ancho:100, estado:"consultar", fw:625, fh:375, img:"obras/timbre-agudo-y-constante.webp"},
+  {serie: "implicados", titulo:"Drone", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:120, ancho:80, estado:"consultar", fw:380, fh:574, img:"obras/drone.webp"},
+  {serie: "implicados", titulo:"Humus", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:120, ancho:80, estado:"consultar", fw:423, fh:643, img:"obras/humus.webp"},
+  {serie: "implicados", titulo:"Ederfilia", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:120, ancho:80, estado:"consultar", fw:414, fh:629, img:"obras/ederfilia.webp"},
+  {serie: "implicados", titulo:"Singularidad", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:120, ancho:80, estado:"consultar", fw:429, fh:652, img:"obras/singularidad.webp"},
+  {serie: "implicados", titulo:"La foto del sur", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:100, estado:"consultar", fw:470, fh:474, img:"obras/la-foto-del-sur.webp"},
+  {serie: "implicados", titulo:"El tren de los desconocidos", anio:"2014", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:70, estado:"consultar", fw:567, fh:392, img:"obras/el-tren-de-los-desconocidos.webp"},
+  {serie: "implicados", titulo:"El lector de barras", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:180, estado:"consultar", fw:653, fh:375, img:"obras/el-lector-de-barras.webp"},
+  {serie: "implicados", titulo:"Las almas", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:70, estado:"consultar", fw:636, fh:422, img:"obras/las-almas.webp"},
+  {serie: "implicados", titulo:"Miaja", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:120, ancho:80, estado:"consultar", fw:580, fh:374, img:"obras/miaja.webp"},
+  {serie: "espigas", titulo:"Espigas negras en fondo blanco", anio:"2013", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:140, ancho:100, estado:"consultar", fw:465, fh:658, img:"obras/espigas-negras-en-fondo-blanco.webp"},
+  {serie: "espigas", titulo:"Espigas rojas en fondo verde", anio:"2014", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:90, ancho:70, estado:"consultar", fw:555, fh:698, img:"obras/espigas-rojas-en-fondo-verde.webp"},
+  {serie: "espigas", titulo:"Espigas amarillas en fondo oscuro", anio:"2013", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:140, ancho:100, estado:"consultar", fw:505, fh:695, img:"obras/espigas-amarillas-en-fondo-oscuro.webp"},
+  {serie: "espigas", titulo:"Espigas amarillas en fondo verde", anio:"2014", tecnica:"Acrílico y papel sobre lienzo", tecnicaEn:"Acrylic and paper on canvas", alto:120, ancho:90, estado:"consultar", fw:517, fh:700, img:"obras/espigas-amarillas-en-fondo-verde.webp"},
+  {serie: "espigas", titulo:"Espigas blancas en fondo azul oscuro", anio:"2013", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:80, estado:"consultar", fw:560, fh:705, img:"obras/espigas-blancas-en-fondo-azul-oscuro.webp"},
+  {serie: "espigas", titulo:"Espigas negras en fondo celeste", anio:"2014", tecnica:"Acrílico y papel sobre lienzo", tecnicaEn:"Acrylic and paper on canvas", alto:130, ancho:180, estado:"consultar", fw:716, fh:393, img:"obras/espigas-negras-en-fondo-celeste.webp"},
+  {serie: "espigas", titulo:"Noche en el páramo", anio:"2005", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:0, ancho:0, estado:"consultar", fw:670, fh:672, img:"obras/noche-en-el-paramo.webp"},
+  {serie: "anterior", titulo:"Detrás de los cristales", anio:"2005", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:123, ancho:83, estado:"consultar", fw:469, fh:715, img:"obras/detras-de-los-cristales.webp"},
+  {serie: "anterior", titulo:"Caballo", anio:"2013", tecnica:"Óleo y carboncillo sobre lienzo", tecnicaEn:"Oil and charcoal on canvas", alto:90, ancho:120, estado:"consultar", fw:715, fh:534, img:"obras/caballo.webp"},
+  {serie: "anterior", titulo:"Mujer que camina", anio:"2013", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:130, ancho:90, estado:"consultar", fw:468, fh:680, img:"obras/mujer-que-camina.webp"},
+  {serie: "anterior", titulo:"Trova", anio:"2009", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:180, ancho:130, estado:"consultar", fw:485, fh:660, img:"obras/trova.webp"},
+  {serie: "anterior", titulo:"Ordenanza", anio:"2013", tecnica:"Óleo y carboncillo sobre lienzo", tecnicaEn:"Oil and charcoal on canvas", alto:130, ancho:90, estado:"consultar", fw:460, fh:672, img:"obras/ordenanza.webp"},
+  {serie: "anterior", titulo:"Abstracto amarillo", anio:"2013", tecnica:"Acrílico y papel sobre lienzo", tecnicaEn:"Acrylic and paper on canvas", alto:90, ancho:60, estado:"consultar", fw:435, fh:667, img:"obras/abstracto-amarillo.webp"},
+  {serie: "anterior", titulo:"Feral", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:120, ancho:100, estado:"consultar", fw:591, fh:708, img:"obras/feral.webp"},
+  {serie: "anterior", titulo:"Bailarinas", anio:"2004", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:40, estado:"consultar", fw:585, fh:719, img:"obras/bailarinas.webp"},
+  {serie: "anterior", titulo:"Espejo", anio:"2006", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:176, ancho:140, estado:"consultar", fw:533, fh:671, img:"obras/espejo.webp"},
+  {serie: "anterior", titulo:"Retrato", anio:"2009", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:90, ancho:60, estado:"consultar", fw:477, fh:686, img:"obras/retrato.webp"},
+  {serie: "anterior", titulo:"Montpellier", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:150, ancho:100, estado:"consultar", fw:441, fh:666, img:"obras/montpellier.webp"},
+  {serie: "anterior", titulo:"Pescados raros", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:90, ancho:50, estado:"consultar", fw:710, fh:383, img:"obras/pescados-raros.webp"}
 ];
 const SOLO = [
   { y:"2016–17", es:"<i>Los Implicados</i>, Aeropuerto Internacional Mariscal Sucre, Quito", en:"<i>Los Implicados</i>, Mariscal Sucre International Airport, Quito" },
@@ -522,8 +526,9 @@ const PERSONA = `<svg viewBox="0 0 46 170" aria-hidden="true"><circle cx="23" cy
 function pintarMuro(){
   const persona = `<div class="persona" style="--i:0" aria-hidden="true">${PERSONA}<small>1,70 m</small></div>`;
   document.getElementById("muro").innerHTML = persona + WORKS.map((w,i) =>
+    (i===0 || WORKS[i-1].serie !== w.serie ? `<a class="marca-serie" href="#serie-${w.serie}" style="--i:${Math.min(i+1,14)}">${esc(serieDe(w)?.[L()]||"")}</a>` : "") +
     `<button class="cuadro" type="button" data-i="${i}" style="--h:${H(w)};--i:${Math.min(i+1,14)}" aria-label="${esc(w.titulo)}, ${esc(w.anio)}">
-      <img src="${esc(w.img)}" alt="" loading="${i<8?"eager":"lazy"}" decoding="async">
+      <img src="${esc(w.img)}" alt="" width="${w.fw}" height="${w.fh}" loading="${i<8?"eager":"lazy"}" decoding="async">
       <span class="rotulo" aria-hidden="true"><i>${esc(w.titulo)}</i>, ${esc(w.anio)}<br>${dims(w)}</span>
     </button>`).join("");
 }
@@ -553,7 +558,7 @@ function pintarObra(){
         <div class="serie-cab"><h3 class="serie-titulo" id="st-${s.id}">${esc(s[L()])}</h3>
           <p class="serie-dato"><b>${rango}, ${t.obras(lista.length)}</b>${esc(L()==="en"?s.noteEn:s.noteEs)}</p></div>
         <div class="rejilla">${lista.map(({w,i}) =>
-          `<button class="obra" type="button" data-i="${i}"><img src="${esc(w.img)}" alt="${esc(w.titulo)}, ${esc(w.anio)}. ${esc(tec(w))}. Juan Francisco González" loading="lazy" decoding="async"><span class="pie"><i>${esc(w.titulo)}</i>, ${esc(w.anio)}<br>${esc(tec(w))}, ${dims(w)}</span></button>`).join("")}</div>
+          `<button class="obra" type="button" data-i="${i}" style="--ar:${(w.fw/w.fh).toFixed(4)}"><img src="${esc(w.img)}" alt="${esc(w.titulo)}, ${esc(w.anio)}. ${esc(tec(w))}. Juan Francisco González" width="${w.fw}" height="${w.fh}" loading="lazy" decoding="async"><span class="pie"><i>${esc(w.titulo)}</i>, ${esc(w.anio)}<br>${esc(tec(w))}, ${dims(w)}</span></button>`).join("")}</div>
       </article>`;
     }).join("");
   } else {
@@ -608,8 +613,10 @@ function pintarFicha(){
   document.getElementById("dlg-pos").textContent = `${abierta+1} ${t.de} ${WORKS.length}`;
 }
 let volverA = null;
-function abrir(i){ volverA = document.activeElement; abierta = i; modo = "obra"; pintarFicha(); if (!dlg.open) dlg.showModal(); }
-function mover(d){ abierta = (abierta + d + WORKS.length) % WORKS.length; modo = "obra"; pintarFicha(); }
+const slugDe = w => w.img.replace(/^obras\//,"").replace(/\.webp$/,"");
+function marcarURL(){ try { history.replaceState(null, "", abierta > -1 ? "#obra/" + slugDe(WORKS[abierta]) : location.pathname + location.search); } catch(_){} }
+function abrir(i){ if (i < 0) return; volverA = document.activeElement; abierta = i; modo = "obra"; pintarFicha(); marcarURL(); if (!dlg.open) dlg.showModal(); }
+function mover(d){ abierta = (abierta + d + WORKS.length) % WORKS.length; modo = "obra"; pintarFicha(); marcarURL(); }
 function verModo(v, foco){ modo = v; pintarFicha(); if (foco) (v==="obra"?tabObra:tabEscala).focus(); }
 tabObra.onclick = () => verModo("obra"); tabEscala.onclick = () => verModo("escala");
 document.querySelector(".tabs").addEventListener("keydown", e => { if (e.key==="ArrowRight"||e.key==="ArrowLeft"){ e.preventDefault(); e.stopPropagation(); if(!tabEscala.hidden) verModo(modo==="obra"?"escala":"obra", true); } });
@@ -617,7 +624,7 @@ document.getElementById("dlg-prev").onclick = () => mover(-1);
 document.getElementById("dlg-next").onclick = () => mover(1);
 document.getElementById("dlg-cerrar").onclick = () => dlg.close();
 dlg.addEventListener("keydown", e => { if (e.target.closest(".tabs")) return; if (e.key==="ArrowRight") mover(1); else if (e.key==="ArrowLeft") mover(-1); });
-dlg.addEventListener("close", () => { abierta = -1; volverA?.focus?.(); });
+dlg.addEventListener("close", () => { abierta = -1; marcarURL(); volverA?.focus?.(); });
 { // deslizar en móvil para pasar de obra
   let x0 = null;
   document.getElementById("escenario").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive:true});
@@ -633,13 +640,14 @@ function pintarTodo(){
 document.querySelector(".idioma").addEventListener("click", e => { const b = e.target.closest("button[data-l]"); if (!b) return; root.lang = b.dataset.l; try{localStorage.setItem("jfg-lang", b.dataset.l)}catch(_){} pintarTodo(); });
 try { if (localStorage.getItem("jfg-lang") === "en") root.lang = "en"; } catch(_){}
 pintarTodo();
+{ const m = location.hash.match(/^#obra\/(.+)$/); if (m) abrir(WORKS.findIndex(w => slugDe(w) === decodeURIComponent(m[1]))); }
 
 /* --- SEO: ficha de cada obra para Google (schema.org VisualArtwork), generada desde WORKS ---
    Se actualiza sola al añadir obras; no hay que tocar nada aquí. */
 {
   const BASE = "https://juanfranciscogonzalez.com/";
   const obras = WORKS.map(w => {
-    const o = { "@type":"VisualArtwork", name:w.titulo, image:BASE + w.img, dateCreated:w.anio,
+    const o = { "@type":"VisualArtwork", name:w.titulo, url:BASE + "#obra/" + encodeURIComponent(slugDe(w)), image:BASE + w.img, dateCreated:w.anio,
       artform:"Pintura", artMedium:w.tecnica, creator:{ "@id":BASE + "#artista" } };
     if (w.alto && w.ancho) {
       o.height = { "@type":"Distance", name:w.alto + " cm" };
