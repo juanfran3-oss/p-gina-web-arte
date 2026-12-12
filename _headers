@@ -4,3 +4,7 @@
   Cache-Control: public, max-age=2592000
 /.claude/*
   X-Robots-Tag: noindex
+/:version/
+  X-Robots-Tag: noindex
+/:version/index.html
+  X-Robots-Tag: noindex

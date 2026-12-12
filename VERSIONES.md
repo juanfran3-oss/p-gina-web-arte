@@ -10,8 +10,9 @@ Cada versión queda guardada en GitHub como una rama `versiones/vN` (por ejemplo
 | v4 | 2026-12-10 | Series en filas que se leen de izquierda a derecha, marcas de serie en el muro, la obra más grande en la ficha, enlace directo para compartir cada obra (#obra/nombre), pie con contactos y medidas de las fotos para que nada salte al cargar. |
 | v5 | 2026-12-10 | El muro ya no captura la rueda del ratón (se recorre arrastrando, con flechas o con el trackpad). Además, cada versión se puede ver en su propia dirección: /v1/, /v2/, /v3/, /v4/ y /v5/. |
 | v6 | 2026-12-10 | Foto de «Trova» retocada: luz pareja, sin el reflejo del foco (original guardado en originales/trova-original.webp). |
-| v8 | 2026-12-10 | Quitadas de la web, a pedido de JF: Timbre agudo y constante, Drone, Ederfilia, Singularidad y Feral (quedan 35 obras; las fotos siguen en el repo). v7 queda reservada para la PR de SEO. |
+| v8 | 2026-12-10 | Quitadas de la web, a pedido de JF: Timbre agudo y constante, Drone, Ederfilia, Singularidad y Feral (quedan 35 obras; las fotos siguen en el repo). |
 | v9 | 2026-12-10 | Espigas y Primeras apariciones se unen en una sola sección, «Obra anterior» (2004–2014). |
+| v10 | 2026-12-12 | SEO (PR #1): título y descripción con palabras clave, datos estructurados del artista y de cada obra, sitemap con imágenes, imagen para compartir, redirecciones de la web vieja, página 404 y las copias /vN/ fuera de Google. (No hay v7: ese número se reservó para esta PR.) |
 
 ## Ver cada versión
 
