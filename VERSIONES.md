@@ -13,6 +13,7 @@ Cada versión queda guardada en GitHub como una rama `versiones/vN` (por ejemplo
 | v8 | 2026-12-10 | Quitadas de la web, a pedido de JF: Timbre agudo y constante, Drone, Ederfilia, Singularidad y Feral (quedan 35 obras; las fotos siguen en el repo). |
 | v9 | 2026-12-10 | Espigas y Primeras apariciones se unen en una sola sección, «Obra anterior» (2004–2014). |
 | v10 | 2026-12-12 | SEO (PR #1): título y descripción con palabras clave, datos estructurados del artista y de cada obra, sitemap con imágenes, imagen para compartir, redirecciones de la web vieja, página 404 y las copias /vN/ fuera de Google. (No hay v7: ese número se reservó para esta PR.) |
+| v11 | 2026-12-13 | Retoques de JF: escala real corregida en el muro (suelo, obras colgadas con el centro a 1,50 m, figura de 1,70 m) y medidas alto/ancho corregidas en 4 obras; colores más intensos y definidos en todas las fotos (más en Bailarinas, Abstracto amarillo, Espigas negras en fondo celeste, Detrás de los cristales, Miaja, El tren, Humus, El desierto, El malo e Isabela); Trova sin el reflejo del centro izquierda; monograma con el brazo superior de la F alargado hasta pasar el círculo. Fotos anteriores en originales/obras-antes-retoque/. |
 
 ## Ver cada versión
 

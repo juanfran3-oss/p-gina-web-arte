@@ -91,7 +91,8 @@
   --ease: cubic-bezier(.23,1,.32,1);
   --rapido: 160ms; --medio: 260ms; --lento: 900ms;
   --margen: clamp(1rem,4vw,3rem);
-  --muro-alto: clamp(260px,52vh,560px); /* altura que representa 200 cm en el muro */
+  --muro-alto: clamp(300px,58vh,620px); /* altura de pared que representa 250 cm, del suelo hacia arriba */
+  --cm: calc(var(--muro-alto) / 250);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -145,10 +146,11 @@ nav.prin{display:flex;align-items:center;gap:var(--s1)}
 .sub a{font-size:var(--fs-s)}
 
 .muro{position:relative;margin-top:var(--s7);border-bottom:var(--borde)}
-.muro-pista{display:flex;align-items:center;gap:clamp(2rem,5vw,4.5rem);overflow-x:auto;overscroll-behavior-x:contain;padding:var(--s6) var(--margen) var(--s7);height:calc(var(--muro-alto) + 7rem);scrollbar-width:thin;scrollbar-color:var(--linea) transparent;cursor:grab}
+.muro-pista{display:flex;align-items:flex-end;gap:clamp(2rem,5vw,4.5rem);overflow-x:auto;overscroll-behavior-x:contain;padding:var(--s4) var(--margen) var(--s6);height:calc(var(--muro-alto) + var(--s4) + var(--s6));background:linear-gradient(var(--linea),var(--linea)) left calc(100% - var(--s6) + 1px) / 100% 2px no-repeat;background-attachment:local;scrollbar-width:thin;scrollbar-color:var(--linea) transparent;cursor:grab}
 .muro-pista.arrastrando{cursor:grabbing;user-select:none}
 .muro-pista::-webkit-scrollbar{height:6px}.muro-pista::-webkit-scrollbar-thumb{background:var(--linea);border-radius:3px}
-.cuadro{all:unset;flex:none;position:relative;cursor:pointer;height:calc(var(--h) / 200 * var(--muro-alto))}
+/* Escala real: 1 cm = var(--cm). Cada obra cuelga con su centro a 150 cm del suelo (o apoyada en el suelo si es muy alta). */
+.cuadro{all:unset;flex:none;position:relative;cursor:pointer;height:calc(var(--h) * var(--cm));margin-bottom:max(0px, calc((150 - var(--h) / 2) * var(--cm)))}
 .cuadro img{width:auto;height:100%;max-width:none;box-shadow:0 1px 0 rgba(0,0,0,.08),0 18px 30px -18px rgba(0,0,0,.35);transition:transform var(--medio) var(--ease)}
 .cuadro:hover img{transform:translateY(-4px)}
 .cuadro:focus-visible{outline:var(--foco);outline-offset:6px}
@@ -157,7 +159,7 @@ nav.prin{display:flex;align-items:center;gap:var(--s1)}
 .rotulo i{color:var(--tinta);font-style:normal;font-weight:600}
 .marca-serie{flex:none;align-self:flex-start;margin-top:var(--s2);padding-left:var(--s3);border-left:2px solid var(--tierra);font-size:var(--fs-s);font-weight:600;text-decoration:none;max-width:9rem;line-height:1.2;margin-right:calc(var(--s5) * -1)}
 .marca-serie:hover{color:var(--tierra)}
-.persona{flex:none;height:calc(170 / 200 * var(--muro-alto));align-self:center;display:flex;align-items:flex-end;gap:var(--s2);color:var(--gris)}
+.persona{flex:none;height:calc(170 * var(--cm));align-self:flex-end;display:flex;align-items:flex-end;gap:var(--s2);color:var(--gris)}
 .persona svg{height:100%;width:auto;fill:none;stroke:currentColor;stroke-width:1.2;opacity:.6}
 .persona small{writing-mode:vertical-rl;transform:rotate(180deg);font-size:var(--fs-xs)}
 .muro-pie{display:flex;justify-content:space-between;gap:var(--s4);padding:0 var(--margen) var(--s4);font-size:var(--fs-xs);color:var(--gris)}
@@ -457,10 +459,10 @@ const WORKS = [
   {serie: "implicados", titulo:"Carnevale", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:90, ancho:60, estado:"consultar", fw:431, fh:643, img:"obras/carnevale.webp"},
   {serie: "implicados", titulo:"Humus", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:120, ancho:80, estado:"consultar", fw:423, fh:643, img:"obras/humus.webp"},
   {serie: "implicados", titulo:"La foto del sur", anio:"2016", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:100, ancho:100, estado:"consultar", fw:470, fh:474, img:"obras/la-foto-del-sur.webp"},
-  {serie: "implicados", titulo:"El tren de los desconocidos", anio:"2014", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:70, estado:"consultar", fw:567, fh:392, img:"obras/el-tren-de-los-desconocidos.webp"},
+  {serie: "implicados", titulo:"El tren de los desconocidos", anio:"2014", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:70, ancho:100, estado:"consultar", fw:567, fh:392, img:"obras/el-tren-de-los-desconocidos.webp"},
   {serie: "implicados", titulo:"El lector de barras", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:180, estado:"consultar", fw:653, fh:375, img:"obras/el-lector-de-barras.webp"},
-  {serie: "implicados", titulo:"Las almas", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:100, ancho:70, estado:"consultar", fw:636, fh:422, img:"obras/las-almas.webp"},
-  {serie: "implicados", titulo:"Miaja", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:120, ancho:80, estado:"consultar", fw:580, fh:374, img:"obras/miaja.webp"},
+  {serie: "implicados", titulo:"Las almas", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:70, ancho:100, estado:"consultar", fw:636, fh:422, img:"obras/las-almas.webp"},
+  {serie: "implicados", titulo:"Miaja", anio:"2016", tecnica:"Acrílico y carboncillo sobre lienzo", tecnicaEn:"Acrylic and charcoal on canvas", alto:80, ancho:120, estado:"consultar", fw:580, fh:374, img:"obras/miaja.webp"},
   {serie: "anterior", titulo:"Espigas negras en fondo blanco", anio:"2013", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:140, ancho:100, estado:"consultar", fw:465, fh:658, img:"obras/espigas-negras-en-fondo-blanco.webp"},
   {serie: "anterior", titulo:"Espigas rojas en fondo verde", anio:"2014", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:90, ancho:70, estado:"consultar", fw:555, fh:698, img:"obras/espigas-rojas-en-fondo-verde.webp"},
   {serie: "anterior", titulo:"Espigas amarillas en fondo oscuro", anio:"2013", tecnica:"Acrílico sobre lienzo", tecnicaEn:"Acrylic on canvas", alto:140, ancho:100, estado:"consultar", fw:505, fh:695, img:"obras/espigas-amarillas-en-fondo-oscuro.webp"},
@@ -478,7 +480,7 @@ const WORKS = [
   {serie: "anterior", titulo:"Espejo", anio:"2006", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:176, ancho:140, estado:"consultar", fw:533, fh:671, img:"obras/espejo.webp"},
   {serie: "anterior", titulo:"Retrato", anio:"2009", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:90, ancho:60, estado:"consultar", fw:477, fh:686, img:"obras/retrato.webp"},
   {serie: "anterior", titulo:"Montpellier", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:150, ancho:100, estado:"consultar", fw:441, fh:666, img:"obras/montpellier.webp"},
-  {serie: "anterior", titulo:"Pescados raros", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:90, ancho:50, estado:"consultar", fw:710, fh:383, img:"obras/pescados-raros.webp"}
+  {serie: "anterior", titulo:"Pescados raros", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:50, ancho:90, estado:"consultar", fw:710, fh:383, img:"obras/pescados-raros.webp"}
 ];
 const SOLO = [
   { y:"2016–17", es:"<i>Los Implicados</i>, Aeropuerto Internacional Mariscal Sucre, Quito", en:"<i>Los Implicados</i>, Mariscal Sucre International Airport, Quito" },
