@@ -16,6 +16,7 @@ Cada versión queda guardada en GitHub como una rama `versiones/vN` (por ejemplo
 | v11 | 2026-12-13 | Retoques de JF: escala real corregida en el muro (suelo, obras colgadas con el centro a 1,50 m, figura de 1,70 m) y medidas alto/ancho corregidas en 4 obras; colores más intensos y definidos en todas las fotos (más en Bailarinas, Abstracto amarillo, Espigas negras en fondo celeste, Detrás de los cristales, Miaja, El tren, Humus, El desierto, El malo e Isabela); Trova sin el reflejo del centro izquierda; monograma con el brazo superior de la F alargado hasta pasar el círculo. Fotos anteriores en originales/obras-antes-retoque/. |
 | v12 | 2026-12-13 | Monograma: brazo superior de la F mucho más largo, toca y pasa el círculo (logo-nuevo/f-larga-2/). Correo de contacto juanfran3@gmail.com. Forzar recarga de logo, favicons y fotos (?v=12) para que no se vea la versión en caché. |
 | v13 | 2026-12-13 | Anuncio de la próxima colección: «Próximamente · 2027» / «Otra forma de mirar el Ecuador.» (reemplaza «Montañas, paisajes y emociones del Ecuador»). |
+| v14 | 2026-12-13 | Medidas estimadas por proporción de la foto (pendientes de confirmar por JF): Bailarinas 100 × 80 cm (antes 100 × 40), Espigas negras en fondo celeste 100 × 180 cm (antes 130 × 180). |
 
 ## Ver cada versión
 
