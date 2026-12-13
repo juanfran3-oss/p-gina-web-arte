@@ -14,6 +14,7 @@ Cada versión queda guardada en GitHub como una rama `versiones/vN` (por ejemplo
 | v9 | 2026-12-10 | Espigas y Primeras apariciones se unen en una sola sección, «Obra anterior» (2004–2014). |
 | v10 | 2026-12-12 | SEO (PR #1): título y descripción con palabras clave, datos estructurados del artista y de cada obra, sitemap con imágenes, imagen para compartir, redirecciones de la web vieja, página 404 y las copias /vN/ fuera de Google. (No hay v7: ese número se reservó para esta PR.) |
 | v11 | 2026-12-13 | Retoques de JF: escala real corregida en el muro (suelo, obras colgadas con el centro a 1,50 m, figura de 1,70 m) y medidas alto/ancho corregidas en 4 obras; colores más intensos y definidos en todas las fotos (más en Bailarinas, Abstracto amarillo, Espigas negras en fondo celeste, Detrás de los cristales, Miaja, El tren, Humus, El desierto, El malo e Isabela); Trova sin el reflejo del centro izquierda; monograma con el brazo superior de la F alargado hasta pasar el círculo. Fotos anteriores en originales/obras-antes-retoque/. |
+| v12 | 2026-12-13 | Monograma: brazo superior de la F mucho más largo, toca y pasa el círculo (logo-nuevo/f-larga-2/). Correo de contacto juanfran3@gmail.com. Forzar recarga de logo, favicons y fotos (?v=12) para que no se vea la versión en caché. |
 
 ## Ver cada versión
 
