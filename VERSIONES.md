@@ -20,7 +20,7 @@ Cada versión queda guardada en GitHub como una rama `versiones/vN` (por ejemplo
 | v15 | 2026-12-19 | Nueva sección «Arte digital» (fuera del muro físico) con 2 obras de JF: «Manabí 1» y «Manabí 2» (año provisional). |
 | v16 | 2026-12-19 | Arte digital: títulos «Manabí 1» y «Manabí 2». |
 | v17 | 2026-12-19 | La sección «Arte digital» pasa a ir antes de «Los Implicados». |
-| v18 | 2026-12-19 | Título de la sección: «Arte digital: El Niño». |
+| v18 | 2026-12-19 | Título de la sección: «Arte digital es el Niño». |
 
 ## Ver cada versión
 
