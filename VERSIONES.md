@@ -19,6 +19,7 @@ Cada versión queda guardada en GitHub como una rama `versiones/vN` (por ejemplo
 | v14 | 2026-12-13 | Medidas estimadas por proporción de la foto (pendientes de confirmar por JF): Bailarinas 100 × 80 cm (antes 100 × 40), Espigas negras en fondo celeste 100 × 180 cm (antes 130 × 180). |
 | v15 | 2026-12-19 | Nueva sección «Arte digital» (fuera del muro físico) con 2 obras de JF: «Manabí 1» y «Manabí 2» (año provisional). |
 | v16 | 2026-12-19 | Arte digital: títulos «Manabí 1» y «Manabí 2». |
+| v17 | 2026-12-19 | La sección «Arte digital» pasa a ir antes de «Los Implicados». |
 
 ## Ver cada versión
 
