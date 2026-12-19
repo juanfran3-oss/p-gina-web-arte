@@ -442,7 +442,8 @@ const SERIES = [
   { id:"implicados", es:"Los Implicados", en:"Los Implicados",
     noteEs:"Expuesta en 2016 y 2017 en Pentasiete Art Studio y en el Aeropuerto Internacional Mariscal Sucre, Quito.",
     noteEn:"Shown in 2016 and 2017 at Pentasiete Art Studio and Mariscal Sucre International Airport, Quito." },
-  { id:"anterior", es:"Obra anterior", en:"Earlier work", noteEs:"Pintura de 2004 a 2014, incluida la serie Espigas.", noteEn:"Paintings from 2004 to 2014, including the Espigas series." }
+  { id:"anterior", es:"Obra anterior", en:"Earlier work", noteEs:"Pintura de 2004 a 2014, incluida la serie Espigas.", noteEn:"Paintings from 2004 to 2014, including the Espigas series." },
+  { id:"digital", es:"Arte digital", en:"Digital art", noteEs:"Obra creada en medios digitales.", noteEn:"Work made with digital media." }
 ];
 const WORKS = [
   {serie: "implicados", titulo:"Bailando en septiembre", anio:"2013", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:120, ancho:90, estado:"consultar", fw:535, fh:708, img:"obras/bailando-en-septiembre.webp?v=12"},
@@ -479,7 +480,9 @@ const WORKS = [
   {serie: "anterior", titulo:"Espejo", anio:"2006", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:176, ancho:140, estado:"consultar", fw:533, fh:671, img:"obras/espejo.webp?v=12"},
   {serie: "anterior", titulo:"Retrato", anio:"2009", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:90, ancho:60, estado:"consultar", fw:477, fh:686, img:"obras/retrato.webp?v=12"},
   {serie: "anterior", titulo:"Montpellier", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:150, ancho:100, estado:"consultar", fw:441, fh:666, img:"obras/montpellier.webp?v=12"},
-  {serie: "anterior", titulo:"Pescados raros", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:50, ancho:90, estado:"consultar", fw:710, fh:383, img:"obras/pescados-raros.webp?v=12"}
+  {serie: "anterior", titulo:"Pescados raros", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:50, ancho:90, estado:"consultar", fw:710, fh:383, img:"obras/pescados-raros.webp?v=12"},
+  {serie: "digital", digital:true, titulo:"Atardecer con palmera", anio:"2026", tecnica:"Arte digital", tecnicaEn:"Digital art", alto:0, ancho:0, estado:"consultar", fw:1199, fh:1312, img:"obras/digital-atardecer-palmera.webp?v=12"},
+  {serie: "digital", digital:true, titulo:"Río y barranco", anio:"2026", tecnica:"Arte digital", tecnicaEn:"Digital art", alto:0, ancho:0, estado:"consultar", fw:941, fh:1672, img:"obras/digital-rio-y-barranco.webp?v=12"}
 ];
 const SOLO = [
   { y:"2016–17", es:"<i>Los Implicados</i>, Aeropuerto Internacional Mariscal Sucre, Quito", en:"<i>Los Implicados</i>, Mariscal Sucre International Airport, Quito" },
@@ -512,7 +515,7 @@ const T = {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => (Math.round(n*10)/10).toLocaleString(L()==="en"?"en-US":"es-EC");
 const tec = w => L()==="en" ? (w.tecnicaEn || w.tecnica) : w.tecnica;
-const dims = w => (w.alto && w.ancho) ? `${fmt(w.alto)} × ${fmt(w.ancho)} cm` : T[L()].sinMedidas;
+const dims = w => w.digital ? (L()==="en"?"No physical support":"Sin soporte físico") : (w.alto && w.ancho) ? `${fmt(w.alto)} × ${fmt(w.ancho)} cm` : T[L()].sinMedidas;
 const H = w => w.alto || 100;
 const W = w => w.ancho || 100;
 const serieDe = w => SERIES.find(s => s.id === w.serie);
@@ -522,7 +525,7 @@ let vista = "series", abierta = -1, modo = "obra";
 const PERSONA = `<svg viewBox="0 0 46 170" aria-hidden="true"><circle cx="23" cy="11" r="10"/><path d="M13 24h20a6 6 0 0 1 6 6v50a3 3 0 0 1-6 0V36h-1v126a4 4 0 0 1-8 0V90h-2v72a4 4 0 0 1-8 0V36h-1v44a3 3 0 0 1-6 0V30a6 6 0 0 1 6-6z"/></svg>`;
 function pintarMuro(){
   const persona = `<div class="persona" style="--i:0" aria-hidden="true">${PERSONA}<small>1,70 m</small></div>`;
-  document.getElementById("muro").innerHTML = persona + WORKS.map((w,i) =>
+  document.getElementById("muro").innerHTML = persona + WORKS.map((w,i) => w.digital ? "" :
     (i===0 || WORKS[i-1].serie !== w.serie ? `<a class="marca-serie" href="#serie-${w.serie}" style="--i:${Math.min(i+1,14)}">${esc(serieDe(w)?.[L()]||"")}</a>` : "") +
     `<button class="cuadro" type="button" data-i="${i}" style="--h:${H(w)};--i:${Math.min(i+1,14)}" aria-label="${esc(w.titulo)}, ${esc(w.anio)}">
       <img src="${esc(w.img)}" alt="" width="${w.fw}" height="${w.fh}" loading="${i<8?"eager":"lazy"}" decoding="async">

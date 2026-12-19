@@ -17,6 +17,7 @@ Cada versión queda guardada en GitHub como una rama `versiones/vN` (por ejemplo
 | v12 | 2026-12-13 | Monograma: brazo superior de la F mucho más largo, toca y pasa el círculo (logo-nuevo/f-larga-2/). Correo de contacto juanfran3@gmail.com. Forzar recarga de logo, favicons y fotos (?v=12) para que no se vea la versión en caché. |
 | v13 | 2026-12-13 | Anuncio de la próxima colección: «Próximamente · 2027» / «Otra forma de mirar el Ecuador.» (reemplaza «Montañas, paisajes y emociones del Ecuador»). |
 | v14 | 2026-12-13 | Medidas estimadas por proporción de la foto (pendientes de confirmar por JF): Bailarinas 100 × 80 cm (antes 100 × 40), Espigas negras en fondo celeste 100 × 180 cm (antes 130 × 180). |
+| v15 | 2026-12-19 | Nueva sección «Arte digital» (fuera del muro físico) con 2 obras de JF: «Atardecer con palmera» y «Río y barranco» (títulos y año provisionales). |
 
 ## Ver cada versión
 
