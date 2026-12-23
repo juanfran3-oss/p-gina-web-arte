@@ -22,6 +22,7 @@ Cada versión queda guardada en GitHub como una rama `versiones/vN` (por ejemplo
 | v17 | 2026-12-19 | La sección «Arte digital» pasa a ir antes de «Los Implicados». |
 | v18 | 2026-12-19 | Título de la sección: «Arte digital es el Niño». |
 | v19 | 2026-12-20 | Arte digital: nueva obra «Manabí 3». |
+| v20 | 2026-12-23 | Fotos de las 35 obras ampliadas al doble (superresolución EDSR ×2 sobre el original, con el retoque de v11 aplicado antes); fotos anteriores en originales/obras-v19/. |
 
 ## Ver cada versión
 
