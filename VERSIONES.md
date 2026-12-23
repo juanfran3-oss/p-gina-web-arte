@@ -24,6 +24,7 @@ Cada versión queda guardada en GitHub como una rama `versiones/vN` (por ejemplo
 | v19 | 2026-12-20 | Arte digital: nueva obra «Manabí 3». |
 | v20 | 2026-12-23 | Fotos de las 35 obras ampliadas al doble (superresolución EDSR ×2 sobre el original, con el retoque de v11 aplicado antes); fotos anteriores en originales/obras-v19/. |
 | v21 | 2026-12-23 | Nueva estética «De perfil», elegida por JF: su nombre y los títulos de cinco cuadros escritos con sus propias pinceladas, que al girar forman la pintura; obras guardadas de canto en una estantería a la misma escala; anuncio de 2027 con un mapa del Ecuador en pinceladas que gira hasta mostrar la cordillera; letra Chivo y colores planos. Se mantienen las 38 obras, español e inglés, índice, vista a escala, enlaces a cada obra y SEO. El contenido editable pasa a `datos.js`. |
+| v22 | 2026-12-23 | Arte digital: nueva obra «Babahoyo 1». |
 
 ## Ver cada versión
 

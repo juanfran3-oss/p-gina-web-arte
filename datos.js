@@ -50,7 +50,8 @@ const WORKS = [
   {serie: "anterior", titulo:"Pescados raros", anio:"2011", tecnica:"Óleo sobre lienzo", tecnicaEn:"Oil on canvas", alto:50, ancho:90, estado:"consultar", fw:1420, fh:766, img:"obras/pescados-raros.webp?v=20"},
   {serie: "digital", digital:true, titulo:"Manabí 1", anio:"2026", tecnica:"Arte digital", tecnicaEn:"Digital art", alto:0, ancho:0, estado:"consultar", fw:1199, fh:1312, img:"obras/digital-atardecer-palmera.webp?v=12"},
   {serie: "digital", digital:true, titulo:"Manabí 2", anio:"2026", tecnica:"Arte digital", tecnicaEn:"Digital art", alto:0, ancho:0, estado:"consultar", fw:941, fh:1672, img:"obras/digital-rio-y-barranco.webp?v=12"},
-  {serie: "digital", digital:true, titulo:"Manabí 3", anio:"2026", tecnica:"Arte digital", tecnicaEn:"Digital art", alto:0, ancho:0, estado:"consultar", fw:941, fh:1672, img:"obras/digital-manabi-3.webp?v=12"}
+  {serie: "digital", digital:true, titulo:"Manabí 3", anio:"2026", tecnica:"Arte digital", tecnicaEn:"Digital art", alto:0, ancho:0, estado:"consultar", fw:941, fh:1672, img:"obras/digital-manabi-3.webp?v=12"},
+  {serie: "digital", digital:true, titulo:"Babahoyo 1", anio:"2026", tecnica:"Arte digital", tecnicaEn:"Digital art", alto:0, ancho:0, estado:"consultar", fw:1086, fh:1448, img:"obras/digital-babahoyo-1.webp?v=22"}
 ];
 const SOLO = [
   { y:"2016–17", es:"<i>Los Implicados</i>, Aeropuerto Internacional Mariscal Sucre, Quito", en:"<i>Los Implicados</i>, Mariscal Sucre International Airport, Quito" },
