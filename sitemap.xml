@@ -3,8 +3,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://juanfranciscogonzalez.com/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <image:image><image:loc>https://juanfranciscogonzalez.com/assets/og-portada.jpg</image:loc></image:image>
+    <lastmod>2026-12-23</lastmod>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/assets/og-de-perfil.jpg</image:loc></image:image>
     <image:image><image:loc>https://juanfranciscogonzalez.com/obras/bailando-en-septiembre.webp</image:loc></image:image>
     <image:image><image:loc>https://juanfranciscogonzalez.com/obras/isabela.webp</image:loc></image:image>
     <image:image><image:loc>https://juanfranciscogonzalez.com/obras/bataclan.webp</image:loc></image:image>
@@ -40,5 +40,8 @@
     <image:image><image:loc>https://juanfranciscogonzalez.com/obras/retrato.webp</image:loc></image:image>
     <image:image><image:loc>https://juanfranciscogonzalez.com/obras/montpellier.webp</image:loc></image:image>
     <image:image><image:loc>https://juanfranciscogonzalez.com/obras/pescados-raros.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/digital-atardecer-palmera.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/digital-rio-y-barranco.webp</image:loc></image:image>
+    <image:image><image:loc>https://juanfranciscogonzalez.com/obras/digital-manabi-3.webp</image:loc></image:image>
   </url>
 </urlset>
